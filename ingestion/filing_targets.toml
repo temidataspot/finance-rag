@@ -1,0 +1,23 @@
+# Which 10-K filings to download and index.
+# Chosen to cover different industries, so the eval set tests varied
+# financial vocabulary (banking, pharma, energy, retail, tech).
+
+form_type = "10-K"
+fiscal_years = [2023, 2024, 2025]
+
+companies = [
+    "AAPL",  # Apple — tech hardware, September year-end
+    "MSFT",  # Microsoft — software, June year-end
+    "AMZN",  # Amazon — retail + cloud
+    "JPM",   # JPMorgan Chase — banking
+    "JNJ",   # Johnson & Johnson — pharma / medtech
+    "XOM",   # ExxonMobil — energy
+    "WMT",   # Walmart — retail, January year-end
+    "KO",    # Coca-Cola — consumer goods
+]
+
+
+# Tickers can be reassigned to a new legal entity (e.g. after a corporate
+# reorganisation). Historical filings stay under the original CIK, so pin it here.
+[cik_overrides]
+XOM = { cik = "0000034088", company_name = "Exxon Mobil Corp" }
