@@ -52,7 +52,9 @@ def select_target_filings(
 
         for fiscal_year in sorted(wanted_fiscal_years):
             if fiscal_year in filings_by_fiscal_year:
-                selected_filings.append(SelectedFiling(company, filings_by_fiscal_year[fiscal_year]))
+                selected_filings.append(
+                    SelectedFiling(company, filings_by_fiscal_year[fiscal_year])
+                )
             else:
                 missing_targets.append(f"{ticker} FY{fiscal_year}")
 

@@ -101,7 +101,9 @@ class EdgarClient:
             )
 
         requested_tickers = [ticker.upper() for ticker in tickers]
-        unknown_tickers = [ticker for ticker in requested_tickers if ticker not in companies_by_ticker]
+        unknown_tickers = [
+            ticker for ticker in requested_tickers if ticker not in companies_by_ticker
+        ]
         if unknown_tickers:
             raise ValueError(f"Tickers not found on EDGAR: {unknown_tickers}")
 
@@ -127,9 +129,7 @@ class EdgarClient:
             matching_filings.extend(_extract_filings(older_filings_page, form_type))
             oldest_date_seen = _oldest_filing_date(older_filings_page)
 
-        return [
-            filing for filing in matching_filings if filing.filing_date >= earliest_filing_date
-        ]
+        return [filing for filing in matching_filings if filing.filing_date >= earliest_filing_date]
 
     def build_document_url(self, company: CompanyIdentity, filing: FilingMetadata) -> str:
         accession_folder = filing.accession_number.replace("-", "")

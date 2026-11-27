@@ -24,4 +24,4 @@ class AppSettings(BaseSettings):
 @lru_cache
 def get_settings() -> AppSettings:
     """Load settings once and reuse them everywhere."""
-    return AppSettings() # pyright: ignore[reportCallIssue]  (values come from .env at runtime)
+    return AppSettings()  # pyright: ignore[reportCallIssue]  (values come from .env at runtime)
