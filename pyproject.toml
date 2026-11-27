@@ -1,0 +1,19 @@
+[project]
+name = "finance-rag"
+version = "0.1.0"
+description = "Production-grade RAG over company filings, with an eval harness that gates every change in CI"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "integration: needs a running Postgres (docker compose up -d)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
