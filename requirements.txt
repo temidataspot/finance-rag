@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+python-dotenv
+psycopg[binary]
+pgvector
+httpx
+pytest
+ruff

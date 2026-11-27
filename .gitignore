@@ -1,0 +1,17 @@
+# Environment
+.venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Data (filings are large and re-downloadable; never commit them)
+data/raw/
+data/processed/
+
+# Eval outputs (reports are generated; the golden set IS committed)
+evals/reports/*
+!evals/reports/.gitkeep
