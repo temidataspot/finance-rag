@@ -45,9 +45,11 @@ def test_page_footer_in_layout_table_is_dropped():
     parsed_blocks = parse_filing_html(filing_html)
     assert not any("Form 10-K" in block.text for block in parsed_blocks)
 
+
 FULL_LENGTH_MDNA_TITLE = (
     "MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS"
 )
+
 
 def test_full_length_mdna_title_in_financial_section_maps_to_item_7():
     filing_html = f"""

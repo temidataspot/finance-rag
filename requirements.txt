@@ -9,3 +9,4 @@ pytest
 ruff
 beautifulsoup4
 lxml
+tiktoken
