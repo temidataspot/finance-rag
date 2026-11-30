@@ -13,9 +13,12 @@ class AppSettings(BaseSettings):
         extra="ignore",
     )
 
-    llm_provider: Literal["openai", "anthropic"] = "openai"
+    llm_provider: Literal["openai", "anthropic", "groq"] = "groq"
     openai_api_key: str = ""
     anthropic_api_key: str = ""
+    groq_api_key: str = ""
+    generation_model: str = "openai/gpt-oss-120b"
+    judge_model: str = "openai/gpt-oss-20b"
 
     database_url: str
     edgar_user_agent: str
