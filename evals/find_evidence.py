@@ -64,7 +64,8 @@ def main() -> None:
                 continue
 
             print(
-                f"\n=== {arguments.company.upper()} FY{fiscal_year}  block #{block['block_index']}  "
+                f"\n=== {arguments.company.upper()} FY{fiscal_year}  "
+                f"block #{block['block_index']}  "
                 f"{block['section_id']}  [{block['block_type']}]"
             )
             if block["block_type"] == "table":
