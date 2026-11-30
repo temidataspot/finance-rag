@@ -10,3 +10,6 @@ ruff
 beautifulsoup4
 lxml
 tiktoken
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+sentence-transformers
