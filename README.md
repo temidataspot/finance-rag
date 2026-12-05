@@ -13,6 +13,8 @@ measures every design decision instead of assuming it.
 > 21/24** through three diagnosed retrieval changes, while cutting prompt tokens by ~25%.
 > All 3 unanswerable questions are refused, with 0 invalid citations across every run.
 
+**[Explore every question, answer and source →](https://temidataspot.github.io/finance-rag/)**
+
 ---
 
 ## Results
@@ -51,6 +53,13 @@ not on the headline score alone (see [ADR 0006](docs/adr/0006-retrieval-configur
 For `fixed_v1`, recall may flatter it: a chunk can contain a number without the row label or
 year header that give it meaning.
 
+### Evaluation explorer
+
+The [explorer page](https://temidataspot.github.io/finance-rag/) shows, for every golden
+question, the model's answer with clickable citations, the human-verified expected answer, the
+scores, its result in each of the four runs, and the eight sources the model was given — with
+the evidence highlighted inside them. It opens on the most instructive failure (q0024).
+
 ---
 
 ## Architecture
@@ -74,6 +83,7 @@ flowchart LR
     subgraph Evaluation
         GS[Golden set v1<br/>24 questions] --> EV[Eval harness]
         EV --> GATE[Threshold gate]
+        EV --> SITE[Explorer page]
     end
 ```
 
@@ -86,7 +96,7 @@ flowchart LR
 | Embeddings | `BAAI/bge-small-en-v1.5`, local CPU, partial HNSW index per model |
 | Retrieval | Vector search (default), hybrid with Reciprocal Rank Fusion available; per-company search; company/year/section filters |
 | Generation | Groq `openai/gpt-oss-120b`, temperature 0, versioned prompt, 4,800-token source budget |
-| Evaluation | Golden set, code-based scoring, retrieval-only eval, threshold gate; GitHub Actions CI |
+| Evaluation | Golden set, code-based scoring, retrieval-only eval, threshold gate, explorer page; GitHub Actions CI |
 
 ---
 
@@ -136,8 +146,11 @@ snippet exists in the named filing.
 |---|---|
 | Evidence recall: did the answer-bearing chunks come back? | Code |
 | Numbers: are expected values in the answer, within tolerance? | Code (handles "$391,035 million", "$391.0 billion", "2 %") |
-| Behaviour: refused / answered / corrected premise when expected? | Code (refusal marker) |
+| Behaviour: refused / answered when expected? | Code (refusal marker) |
 | Citations: do cited chunks contain the evidence? Any invalid citations? | Code |
+
+Premise correction is not yet judged automatically: a model that goes along with a false
+premise passes the refusal check and is only caught by the missing number (see q0024).
 
 **Gate** (`evals/thresholds.json`): ≥ 20/24 correct, recall ≥ 0.8, **all unanswerable
 questions refused**, 0 invalid citations, 0 errors.
@@ -204,8 +217,12 @@ python -m generation.answer_question "What were Apple's net sales?" --company AA
 python -m evals.run_retrieval_eval                          # free, no LLM calls
 python -m evals.run_eval --run-name my_run                  # needs GROQ_API_KEY
 python -m evals.check_thresholds                            # gate the latest run
+python -m evals.export_site_data                            # refresh docs/site-data.json
 pytest -v
 ```
+
+To preview the explorer page locally, run `python -m http.server 8000` from the `docs/`
+folder and open http://localhost:8000.
 
 ---
 
@@ -214,12 +231,11 @@ pytest -v
 ```
 core/          settings, database connection
 ingestion/     EDGAR client, downloader, HTML parser, table converter, chunkers
-retrieval/     embedders, embedding job, hybrid/vector search
+retrieval/     embedders, embedding job, vector/hybrid search
 generation/    Groq client, prompt, answer pipeline
-evals/         golden set, schema, validator, scoring, eval runners, gate, debug tools
+evals/         golden set, schema, validator, scoring, eval runners, gate, debug tools, site export
 infra/db/      versioned SQL migrations
-docs/adr/      architecture decision records
-docs/postmortems/
+docs/          explorer page (GitHub Pages), ADRs, postmortems
 tests/         unit + integration tests
 ```
 
@@ -241,20 +257,22 @@ Postmortem: [embedding batches rolled back on interruption](docs/postmortems/202
 **Known limitations**
 - The golden set is small (24 questions), so results carry noise of about ±1–2 questions.
 - Remaining failures have diagnosed causes: answer tables ranking just below the cut-off
-  (q0021, q0022), and a false premise ("net loss") steering retrieval away from the income
-  statement (q0024).
+  (q0021, q0022) and a false premise steering retrieval away from the facts (q0024). In q0024
+  the model **accepted the false premise** and explained a "net loss" Walmart never made; code
+  scoring only catches this through the missing number, which is why a calibrated LLM judge is
+  the first next step.
 - 18% of tables are flagged as possibly misaligned (mostly sparse rows and uneven multi-level
   headers); 15.1% of chunks exceed the embedding model's 512-token input and are embedded on
   their first 512 tokens.
 - Recorded latency excludes time spent waiting on provider rate limits.
 
 **Next steps**
-- A reranker over the top ~30 candidates, aimed at table ranking.
-- LLM query rewriting into neutral search queries, for false premises.
 - A calibrated LLM judge for faithfulness and premise correction.
+- LLM query rewriting into neutral search queries, for false premises.
+- A reranker over the top ~30 candidates, aimed at table ranking.
 - A full generation eval for `fixed_v1`, and automatic company/year extraction (vs ideal filters).
 - Position-aware table alignment (parser `html_v2`) and keeping table footnotes with their tables.
-- A web demo (FastAPI endpoint or Streamlit page).
+- A live "ask a question" demo (e.g. a hosted API with rate limiting).
 
 ---
 

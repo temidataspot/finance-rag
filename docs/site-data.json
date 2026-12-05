@@ -1,0 +1,3599 @@
+{
+ "generated_on": "2026-12-05",
+ "corpus": {
+  "filings": 24,
+  "companies": 8,
+  "fiscal_years": "2023–2025",
+  "chunks_by_version": {
+   "fixed_v1": 6034,
+   "layout_v1": 8450
+  }
+ },
+ "final_run": {
+  "run_name": "layout_vector_ideal_percompany",
+  "config": {
+   "run_name": "layout_vector_ideal_percompany",
+   "golden_file": "evals\\golden\\v1.jsonl",
+   "question_count": 24,
+   "chunker_version": "layout_v1",
+   "retrieval_mode": "vector",
+   "filters": "ideal",
+   "top_k": 8,
+   "generation_model": "openai/gpt-oss-120b",
+   "prompt_version": "answer_v1",
+   "git_commit": "5f21976",
+   "started_at": "2026-12-04T13:51:46"
+  },
+  "summary": {
+   "code_correct": {
+    "passed": 21,
+    "total": 24
+   },
+   "behaviour_correct": {
+    "passed": 23,
+    "total": 24
+   },
+   "numbers_correct": {
+    "passed": 18,
+    "total": 21
+   },
+   "citation_supported": {
+    "passed": 17,
+    "total": 21
+   },
+   "mean_evidence_recall": 0.857,
+   "invalid_citations": 0,
+   "errors": 0,
+   "code_correct_by_type": {
+    "calculation": {
+     "passed": 3,
+     "total": 3
+    },
+    "cross_company": {
+     "passed": 1,
+     "total": 2
+    },
+    "false_premise": {
+     "passed": 2,
+     "total": 3
+    },
+    "lookup": {
+     "passed": 7,
+     "total": 7
+    },
+    "multi_year": {
+     "passed": 2,
+     "total": 2
+    },
+    "table": {
+     "passed": 3,
+     "total": 4
+    },
+    "unanswerable": {
+     "passed": 3,
+     "total": 3
+    }
+   },
+   "latency_seconds": {
+    "retrieval_p50": 1.01,
+    "retrieval_p95": 3.17,
+    "generation_p50": 2.02,
+    "generation_p95": 3.35,
+    "total_p95": 7.02
+   },
+   "tokens": {
+    "prompt_total": 74610,
+    "completion_total": 4495
+   }
+  }
+ },
+ "comparison_runs": [
+  {
+   "run_name": "layout_hybrid_ideal",
+   "label": "Hybrid, top 8",
+   "code_correct": {
+    "passed": 18,
+    "total": 24
+   },
+   "mean_evidence_recall": 0.69,
+   "prompt_tokens": 100591,
+   "code_correct_by_type": {
+    "calculation": {
+     "passed": 1,
+     "total": 3
+    },
+    "cross_company": {
+     "passed": 1,
+     "total": 2
+    },
+    "false_premise": {
+     "passed": 2,
+     "total": 3
+    },
+    "lookup": {
+     "passed": 7,
+     "total": 7
+    },
+    "multi_year": {
+     "passed": 2,
+     "total": 2
+    },
+    "table": {
+     "passed": 2,
+     "total": 4
+    },
+    "unanswerable": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run_name": "layout_vector_ideal",
+   "label": "Vector, top 8",
+   "code_correct": {
+    "passed": 20,
+    "total": 24
+   },
+   "mean_evidence_recall": 0.833,
+   "prompt_tokens": 74725,
+   "code_correct_by_type": {
+    "calculation": {
+     "passed": 3,
+     "total": 3
+    },
+    "cross_company": {
+     "passed": 0,
+     "total": 2
+    },
+    "false_premise": {
+     "passed": 2,
+     "total": 3
+    },
+    "lookup": {
+     "passed": 7,
+     "total": 7
+    },
+    "multi_year": {
+     "passed": 2,
+     "total": 2
+    },
+    "table": {
+     "passed": 3,
+     "total": 4
+    },
+    "unanswerable": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run_name": "layout_hybrid_ideal_k16",
+   "label": "Hybrid, top 16 (token-budgeted)",
+   "code_correct": {
+    "passed": 21,
+    "total": 24
+   },
+   "mean_evidence_recall": 0.81,
+   "prompt_tokens": 124368,
+   "code_correct_by_type": {
+    "calculation": {
+     "passed": 2,
+     "total": 3
+    },
+    "cross_company": {
+     "passed": 1,
+     "total": 2
+    },
+    "false_premise": {
+     "passed": 2,
+     "total": 3
+    },
+    "lookup": {
+     "passed": 7,
+     "total": 7
+    },
+    "multi_year": {
+     "passed": 2,
+     "total": 2
+    },
+    "table": {
+     "passed": 4,
+     "total": 4
+    },
+    "unanswerable": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run_name": "layout_vector_ideal_percompany",
+   "label": "Vector, top 8, per-company search",
+   "code_correct": {
+    "passed": 21,
+    "total": 24
+   },
+   "mean_evidence_recall": 0.857,
+   "prompt_tokens": 74610,
+   "code_correct_by_type": {
+    "calculation": {
+     "passed": 3,
+     "total": 3
+    },
+    "cross_company": {
+     "passed": 1,
+     "total": 2
+    },
+    "false_premise": {
+     "passed": 2,
+     "total": 3
+    },
+    "lookup": {
+     "passed": 7,
+     "total": 7
+    },
+    "multi_year": {
+     "passed": 2,
+     "total": 2
+    },
+    "table": {
+     "passed": 3,
+     "total": 4
+    },
+    "unanswerable": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  }
+ ],
+ "retrieval_only": {
+  "fixed_v1 + hybrid": {
+   "mean_evidence_recall": 0.762,
+   "questions_with_all_evidence": 15,
+   "questions_scored": 21,
+   "mean_context_tokens": 4041,
+   "recall_by_type": {
+    "calculation": 0.5,
+    "cross_company": 0.75,
+    "false_premise": 0.67,
+    "lookup": 0.86,
+    "multi_year": 1.0,
+    "table": 0.75
+   },
+   "question_recalls": {
+    "q0001": 1.0,
+    "q0002": 1.0,
+    "q0003": 0.0,
+    "q0004": 0.0,
+    "q0005": 1.0,
+    "q0006": 1.0,
+    "q0007": 1.0,
+    "q0010": 1.0,
+    "q0011": 1.0,
+    "q0012": 0.5,
+    "q0013": 1.0,
+    "q0014": 1.0,
+    "q0015": 1.0,
+    "q0016": 1.0,
+    "q0017": 0.0,
+    "q0018": 1.0,
+    "q0019": 0.5,
+    "q0020": 1.0,
+    "q0021": 1.0,
+    "q0022": 1.0,
+    "q0024": 0.0
+   }
+  },
+  "fixed_v1 + vector": {
+   "mean_evidence_recall": 0.714,
+   "questions_with_all_evidence": 14,
+   "questions_scored": 21,
+   "mean_context_tokens": 4044,
+   "recall_by_type": {
+    "calculation": 0.83,
+    "cross_company": 0.25,
+    "false_premise": 0.67,
+    "lookup": 0.86,
+    "multi_year": 1.0,
+    "table": 0.5
+   },
+   "question_recalls": {
+    "q0001": 1.0,
+    "q0002": 1.0,
+    "q0003": 1.0,
+    "q0004": 1.0,
+    "q0005": 1.0,
+    "q0006": 1.0,
+    "q0007": 1.0,
+    "q0010": 1.0,
+    "q0011": 1.0,
+    "q0012": 0.5,
+    "q0013": 1.0,
+    "q0014": 1.0,
+    "q0015": 1.0,
+    "q0016": 1.0,
+    "q0017": 0.0,
+    "q0018": 0.0,
+    "q0019": 0.5,
+    "q0020": 1.0,
+    "q0021": 0.0,
+    "q0022": 0.0,
+    "q0024": 0.0
+   }
+  },
+  "layout_v1 + hybrid": {
+   "mean_evidence_recall": 0.69,
+   "questions_with_all_evidence": 14,
+   "questions_scored": 21,
+   "mean_context_tokens": 3690,
+   "recall_by_type": {
+    "calculation": 0.5,
+    "cross_company": 0.5,
+    "false_premise": 0.67,
+    "lookup": 1.0,
+    "multi_year": 0.5,
+    "table": 0.5
+   },
+   "question_recalls": {
+    "q0001": 1.0,
+    "q0002": 0.0,
+    "q0003": 1.0,
+    "q0004": 0.0,
+    "q0005": 1.0,
+    "q0006": 1.0,
+    "q0007": 1.0,
+    "q0010": 1.0,
+    "q0011": 1.0,
+    "q0012": 0.0,
+    "q0013": 1.0,
+    "q0014": 1.0,
+    "q0015": 1.0,
+    "q0016": 1.0,
+    "q0017": 0.0,
+    "q0018": 1.0,
+    "q0019": 0.5,
+    "q0020": 1.0,
+    "q0021": 0.0,
+    "q0022": 1.0,
+    "q0024": 0.0
+   }
+  },
+  "layout_v1 + vector": {
+   "mean_evidence_recall": 0.857,
+   "questions_with_all_evidence": 18,
+   "questions_scored": 21,
+   "mean_context_tokens": 2764,
+   "recall_by_type": {
+    "calculation": 1.0,
+    "cross_company": 0.5,
+    "false_premise": 0.67,
+    "lookup": 1.0,
+    "multi_year": 1.0,
+    "table": 0.75
+   },
+   "question_recalls": {
+    "q0001": 1.0,
+    "q0002": 1.0,
+    "q0003": 1.0,
+    "q0004": 1.0,
+    "q0005": 1.0,
+    "q0006": 1.0,
+    "q0007": 1.0,
+    "q0010": 1.0,
+    "q0011": 1.0,
+    "q0012": 1.0,
+    "q0013": 1.0,
+    "q0014": 1.0,
+    "q0015": 1.0,
+    "q0016": 1.0,
+    "q0017": 1.0,
+    "q0018": 1.0,
+    "q0019": 1.0,
+    "q0020": 1.0,
+    "q0021": 0.0,
+    "q0022": 0.0,
+    "q0024": 0.0
+   }
+  }
+ },
+ "questions": [
+  {
+   "question_id": "q0001",
+   "question_type": "lookup",
+   "question": "What were Apple's total net sales in fiscal year 2024?",
+   "expected_behaviour": "answer",
+   "expected_answer": "Apple's total net sales in fiscal 2024 were $391,035 million (about $391.0 billion).",
+   "evidence": [
+    {
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "evidence_text": "391,035"
+    }
+   ],
+   "notes": "",
+   "answer_text": "Apple’s total net sales for fiscal year 2024 were **$391,035 million**【S2】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 421,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\n\niPhone\n\niPhone net sales were relatively flat during 2024 compared to 2023.\n\nMac\n\nMac net sales increased during 2024 compared to 2023 due primarily to h",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 495,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 2,
+     "cited": true,
+     "text": "|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| Net sales: |  |  |  |\n| U.S. | $142,196 | $138,573 | $147,859 |\n| China (1) | 66,952 | 72,559 | 74,200 |\n| Other countries | 181,887 | 172,153 | 172,269 |\n| Total net sales | $391,035 | $383,285 | $394,328 |",
+     "truncated": false
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 446,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "Net sales disaggregated by significant products and services for 2024, 2023 and 2022 were as follows (in millions):\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| iPhone | $201,183 | $200,583 | $205,489 |\n| Mac | 29,984 | 29,357 | 40,177 |\n| iPad | 26,694 | 28,300 | 29",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 420,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "The following table shows net sales by category for 2024, 2023 and 2022 (dollars in millions):\n\n|  | 2024 | Change | 2023 | Change | 2022 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| iPhone | $201,183 | —% | $200,583 | (2)% | $205,489 |\n| Mac | 29,984 | 2% | 29,357 | (27)% | 40",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 447,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\n\nTotal net sales include $ 7.7 billion of revenue recognized in 2024 that was included in deferred revenue as of September 30, 2023, $ 8.2 billion of reve",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 418,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "The following table shows net sales by reportable segment for 2024, 2023 and 2022 (dollars in millions):\n\n|  | 2024 | Change | 2023 | Change | 2022 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Americas | $167,045 | 3% | $162,560 | (4)% | $169,658 |\n| Europe | 101,328 | 7% | 94,",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 417,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations\n\nThe following discussion should be read in conjunction with the consolidated financial statements and accompanying notes included in Part II, Item 8 of this Form 10-K. This Item general",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 419,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "Americas\n\nAmericas net sales increased during 2024 compared to 2023 due primarily to higher net sales of Services.\n\nEurope\n\nEurope net sales increased during 2024 compared to 2023 due primarily to higher net sales of Services and iPhone.\n\nGreater China\n\nGreater China net sales de",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0002",
+   "question_type": "multi_year",
+   "question": "How did Apple's total net sales in fiscal 2024 compare with fiscal 2023?",
+   "expected_behaviour": "answer",
+   "expected_answer": "They rose from $383,285 million in fiscal 2023 to $391,035 million in fiscal 2024, an increase of $7,750 million (about 2.0%).",
+   "evidence": [
+    {
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "evidence_text": "391,035"
+    },
+    {
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "evidence_text": "383,285"
+    }
+   ],
+   "notes": "",
+   "answer_text": "Apple’s total net sales were $391,035 million in fiscal 2024 versus $383,285 million in fiscal 2023, an increase of $7,750 million, or roughly 2% year‑over‑year [ S6 ].",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 3,
+    "numbers_expected": 3,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 421,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\n\niPhone\n\niPhone net sales were relatively flat during 2024 compared to 2023.\n\nMac\n\nMac net sales increased during 2024 compared to 2023 due primarily to h",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 417,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations\n\nThe following discussion should be read in conjunction with the consolidated financial statements and accompanying notes included in Part II, Item 8 of this Form 10-K. This Item general",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 426,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "Research and Development\n\nThe growth in R&D expense during 2024 compared to 2023 was driven primarily by increases in headcount-related expenses.\n\nSelling, General and Administrative\n\nSelling, general and administrative expense increased $1.2 billion during 2024 compared to 2023.",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 419,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Americas\n\nAmericas net sales increased during 2024 compared to 2023 due primarily to higher net sales of Services.\n\nEurope\n\nEurope net sales increased during 2024 compared to 2023 due primarily to higher net sales of Services and iPhone.\n\nGreater China\n\nGreater China net sales de",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 447,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\n\nTotal net sales include $ 7.7 billion of revenue recognized in 2024 that was included in deferred revenue as of September 30, 2023, $ 8.2 billion of reve",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 420,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 6,
+     "cited": true,
+     "text": "The following table shows net sales by category for 2024, 2023 and 2022 (dollars in millions):\n\n|  | 2024 | Change | 2023 | Change | 2022 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| iPhone | $201,183 | —% | $200,583 | (2)% | $205,489 |\n| Mac | 29,984 | 2% | 29,357 | (27)% | 40,177 |\n| iPad | 26,694 | (6)% | 28,300 | (3)% | 29,292 |\n| Wearables, Home and Accessories | 37,005 | (7)% | 39,845 | (3)% | 41,241 |\n| Services (1) | 96,169 | 13% | 85,200 | 9% | 78,129 |\n| Total net sales | $391,035 | 2% | $383,285 | (3)% | $394,328 |",
+     "truncated": false
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 446,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Net sales disaggregated by significant products and services for 2024, 2023 and 2022 were as follows (in millions):\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| iPhone | $201,183 | $200,583 | $205,489 |\n| Mac | 29,984 | 29,357 | 40,177 |\n| iPad | 26,694 | 28,300 | 29",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 418,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "The following table shows net sales by reportable segment for 2024, 2023 and 2022 (dollars in millions):\n\n|  | 2024 | Change | 2023 | Change | 2022 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Americas | $167,045 | 3% | $162,560 | (4)% | $169,658 |\n| Europe | 101,328 | 7% | 94,",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0003",
+   "question_type": "lookup",
+   "question": "What was JPMorgan Chase's total net revenue for 2025?",
+   "expected_behaviour": "answer",
+   "expected_answer": "JPMorgan Chase's total net revenue for 2025 was $182,447 million (about $182.4 billion).",
+   "evidence": [
+    {
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "evidence_text": "182,447"
+    }
+   ],
+   "notes": "",
+   "answer_text": "JPMorgan Chase reported total net revenue of **$182,447 million for fiscal 2025**【S5】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 7318,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "(a) In the second quarter of 2025, amounts were reclassified from Other to Global Corporate Banking & Global Investment Banking reflecting the subsequent alignment of certain business activities after the Firm’s business segment reorganization in the second quarter of 2024. Prior",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 7950,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "(Table continued on next page) 2025 (Unaudited) Year ended December 31, (Taxable-equivalent interest and rates; in millions, except rates)\n\n|  | Average balance | Interest | Rate |\n| --- | ---: | ---: | ---: |\n| Interest-earning assets |  |  |  |\n| Deposits with banks: |  |  |  |",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 7945,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "(Table continued on next page) (Unaudited) 2025 Year ended December 31, (Taxable-equivalent interest and rates; in millions, except rates)\n\n|  | Average balance (f) | Interest (f) | Rate |\n| --- | ---: | ---: | ---: |\n| Assets |  |  |  |\n| Deposits with banks | $386,384 | $13,099",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 7317,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Selected income statement data Year ended December 31, (in millions)\n\n|  | 2025 | 2024 | 2023 |\n| --- | ---: | ---: | ---: |\n| Banking & Payments revenue by client coverage segment |  |  |  |\n| Global Corporate Banking & Global Investment Banking (a) | $25,285 | $23,780 | $20,847",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 7266,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 5,
+     "cited": true,
+     "text": "Financial performance of JPMorganChase Year ended December 31, (in millions, except per share data and ratios)\n\n|  | 2025 | 2024 | Change |\n| --- | ---: | ---: | ---: |\n| Selected income statement data |  |  |  |\n| Noninterest revenue | $87,004 | $84,973 | 2% |\n| Net interest income | 95,443 | 92,583 | 3 |\n| Total net revenue | 182,447 | 177,556 | 3 |\n| Total noninterest expense | 95,640 | 91,797 | 4 |\n| Pre-provision profit | 86,807 | 85,759 | 1 |\n| Provision for credit losses | 14,212 | 10,678 | 33 |\n| Net income | 57,048 | 58,471 | (2) |\n| Diluted earnings per share | 20.02 | 19.75 | 1 |\n| Selected ratios and metrics |  |  |  |\n| Return on common equity | 17% | 18% |  |\n| Return on tangible common equity | 20 | 22 |  |\n| Book value per share | $126.99 | $116.07 | 9 |\n| Tangible book value per share | 107.56 | 97.3 | 11 |\n| Capital ratios - Standardized (a)(b) |  |  |  |\n| CET1 capital | 14.6% | 15.7% |  |\n| Tier 1 capital | 15.5 | 16.8 |  |\n| Total capital | 17.4 | 18.5 |  |\n| Memo: |  |  |  |\n| NII excluding Markets (c) | $92,591 | $92,419 | — |\n| NIR excluding Markets (c) | 57,208 | 58,167 | (2) |\n| Markets (d) | 35,782 | 30,007 | 19 |\n| Total net revenue - managed basis | $185,581 | $180,593 | 3% |\n\n_Note: some rows have fewer or more values than columns; their column positions may be inaccurate._",
+     "truncated": false
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 7229,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 9B",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": " 13, 2025 – June 30, 2026 50,000",
+     "truncated": false
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 7267,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "(a) As of January 1, 2025, the benefit from the CECL capital transition provision had been fully phased out. For the year ended December 31, 2024, the ratios reflected the CECL capital transition provisions. Refer to Note 27 for additional information.\n\n(b) As of December 31, 202",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 7407,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "Year ended December 31, (in millions, except interest rates)\n\n|  | Average balances 2025 | Average balances 2024 | Average balances 2023 | Average interest rates 2025 | Average interest rates 2024 | Average interest rates 2023 |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n|",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0004",
+   "question_type": "calculation",
+   "question": "By what percentage did JPMorgan Chase's total net revenue grow from 2024 to 2025?",
+   "expected_behaviour": "answer",
+   "expected_answer": "About 2.8% (from $177,556 million to $182,447 million); JPMorgan describes it as up 3%.",
+   "evidence": [
+    {
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "evidence_text": "182,447"
+    },
+    {
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "evidence_text": "177,556"
+    }
+   ],
+   "notes": "Tolerance accepts the filing's rounded 3%.",
+   "answer_text": "JPMorgan Chase’s total net revenue rose from $177,556 million in 2024 to $182,447 million in 2025, a growth of about 3% year‑over‑year【S3】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": false,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": false,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 7318,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "(a) In the second quarter of 2025, amounts were reclassified from Other to Global Corporate Banking & Global Investment Banking reflecting the subsequent alignment of certain business activities after the Firm’s business segment reorganization in the second quarter of 2024. Prior",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 7142,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 1",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "Item 1. Business.\n\nOverview\n\nJPMorgan Chase & Co. (“JPMorganChase” or the “Firm”, NYSE: JPM), a financial holding company incorporated under Delaware law in 1968, is a leading financial services firm based in the United States of America (“U.S.”), with operations worldwide. JPMor",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 7266,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": true,
+     "text": "Financial performance of JPMorganChase Year ended December 31, (in millions, except per share data and ratios)\n\n|  | 2025 | 2024 | Change |\n| --- | ---: | ---: | ---: |\n| Selected income statement data |  |  |  |\n| Noninterest revenue | $87,004 | $84,973 | 2% |\n| Net interest income | 95,443 | 92,583 | 3 |\n| Total net revenue | 182,447 | 177,556 | 3 |\n| Total noninterest expense | 95,640 | 91,797 | 4 |\n| Pre-provision profit | 86,807 | 85,759 | 1 |\n| Provision for credit losses | 14,212 | 10,678 | 33 |\n| Net income | 57,048 | 58,471 | (2) |\n| Diluted earnings per share | 20.02 | 19.75 | 1 |\n| Selected ratios and metrics |  |  |  |\n| Return on common equity | 17% | 18% |  |\n| Return on tangible common equity | 20 | 22 |  |\n| Book value per share | $126.99 | $116.07 | 9 |\n| Tangible book value per share | 107.56 | 97.3 | 11 |\n| Capital ratios - Standardized (a)(b) |  |  |  |\n| CET1 capital | 14.6% | 15.7% |  |\n| Tier 1 capital | 15.5 | 16.8 |  |\n| Total capital | 17.4 | 18.5 |  |\n| Memo: |  |  |  |\n| NII excluding Markets (c) | $92,591 | $92,419 | — |\n| NIR excluding Markets (c) | 57,208 | 58,167 | (2) |\n| Markets (d) | 35,782 | 30,007 | 19 |\n| Total net revenue - managed basis | $185,581 | $180,593 | 3% |\n\n_Note: some rows have fewer or more values than columns; their column positions may be inaccurate._",
+     "truncated": false
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 7317,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Selected income statement data Year ended December 31, (in millions)\n\n|  | 2025 | 2024 | 2023 |\n| --- | ---: | ---: | ---: |\n| Banking & Payments revenue by client coverage segment |  |  |  |\n| Global Corporate Banking & Global Investment Banking (a) | $25,285 | $23,780 | $20,847",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 7270,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "CCB ROE 32% • Average deposits down 1%; client investment assets up 17% • Average loans up 1%; Card Services net charge-off rate of 3.31% • Debit and credit card sales volume (a) up 7% • Active mobile customers (b) up 7%\nCIB ROE 18% • Investment Banking fees up 7%; #1 ranking for",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 7267,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "(a) As of January 1, 2025, the benefit from the CECL capital transition provision had been fully phased out. For the year ended December 31, 2024, the ratios reflected the CECL capital transition provisions. Refer to Note 27 for additional information.\n\n(b) As of December 31, 202",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 7407,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Year ended December 31, (in millions, except interest rates)\n\n|  | Average balances 2025 | Average balances 2024 | Average balances 2023 | Average interest rates 2025 | Average interest rates 2024 | Average interest rates 2023 |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n|",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 7229,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 9B",
+     "chunk_type": "text",
+     "vector_rank": 8,
+     "cited": false,
+     "text": " 13, 2025 – June 30, 2026 50,000",
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "question_id": "q0005",
+   "question_type": "table",
+   "question": "What was JPMorgan Chase's effective tax rate in 2025?",
+   "expected_behaviour": "answer",
+   "expected_answer": "21.4%.",
+   "evidence": [
+    {
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "evidence_text": "21.4%"
+    }
+   ],
+   "notes": "",
+   "answer_text": "JPMorgan Chase’s effective tax rate for the year ended December 31 2025 was **21.4%**【S4】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 7282,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "(a) Effective January 1, 2024, as a result of adopting updates to the Accounting for Investments in Tax Credit Structures guidance, the amortization of certain of the Firm’s alternative energy tax-oriented investments is now recognized in income tax expense. Refer to Notes 1, 6, ",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 7872,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "jurisdictions, significant judgments and estimates are required to be made. Agreement of tax liabilities between JPMorganChase and the many tax jurisdictions in which the Firm files tax returns may not be finalized for several years. Thus, the Firm’s final tax-related assets and ",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 7883,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "At December 31, 2025, 2024 and 2023, JPMorganChase’s unrecognized tax benefits, excluding related interest expense and penalties, were $ 5.6 billion, $ 6.2 billion and $ 5.4 billion, respectively, of which $ 4.6 billion, $ 4.4 billion and $ 3.9 billion, respectively, if recognize",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 7873,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": true,
+     "text": "The following table presents a reconciliation of the applicable statutory U.S. federal income tax rate to the effective tax rate.\n\nYear ended December 31, (in millions, except rates)\n\n|  | 2025 Income tax expense | 2025 % of income before income tax expense | 2024 Income tax expense | 2024 % of income before income tax expense | 2023 Income tax expense | 2023 % of income before income tax expense |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| Statutory U.S. federal tax rate | $15,245 | 21.0% | $15,767 | 21.0% | $12,938 | 21.0% |\n| Increase/(decrease) in tax rate resulting from: |  |  |  |  |  |  |\n| U.S. state and local income taxes, net of U.S. federal income tax benefit (a) | 2,688 | 3.7 | 2,373 | 3.2 | 1,729 | 2.8 |\n| Foreign tax effects | 1,386 | 1.9 | 1,670 | 2.2 | 1,411 | 2.3 |\n| Effect of changes in tax laws or rates enacted in the current period | (134) | (0.2) | — | — | — | — |\n| Effect of cross border tax laws, net | (342) | (0.5) | (509) | (0.7) | (325) | (0.5) |\n| Tax credits, net | (2,144) | (3.0) | (1,985) | (2.6) | (2,802) | (4.5) |\n| Alternative energy credits | (1,135) | (1.6) | (1,125) | (1.5) | (2,170) | (3.5) |\n| All other | (1,009) | (1.4) | (860) | (1.1) | (632) | (1.0) |\n| Change in valuation allowances | 248 | 0.3 | — | — | — | — |\n| Nontaxable or nondeductible items | (246) | (0.3) | (369) | (0.5) | 29 | — |\n| Changes in unrecognized tax benefits | (387) | (0.5) | (3) | — | 56 | 0.1 |\n| Other, net | (767) | (1.0) | (334) | (0.5) | (976) | (1.6) |\n| Total income tax expense and effective tax rate | $15,547 | 21.4% | $16,610 | 22.1% | $12,060 (b) | 19.6% (b) |",
+     "truncated": false
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 7950,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "(Table continued on next page) 2025 (Unaudited) Year ended December 31, (Taxable-equivalent interest and rates; in millions, except rates)\n\n|  | Average balance | Interest | Rate |\n| --- | ---: | ---: | ---: |\n| Interest-earning assets |  |  |  |\n| Deposits with banks: |  |  |  |",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 7318,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "(a) In the second quarter of 2025, amounts were reclassified from Other to Global Corporate Banking & Global Investment Banking reflecting the subsequent alignment of certain business activities after the Firm’s business segment reorganization in the second quarter of 2024. Prior",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 7346,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "(a) Included taxable-equivalent adjustments, predominantly driven by tax-exempt income from municipal bonds, of $154 million,\n\n$182 million and $211 million for the years ended December 31, 2025, 2024 and 2023, respectively.\n\n(b) Included FDIC special assessment accrual releases ",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 7882,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "JPMorganChase has recorded deferred tax assets of $ 2.3 billion at December 31, 2025 in connection with tax attribute carryforwards. GBC and FTC carryforwards were $ 1.7 billion and $ 257 million, respectively. State and local capital loss carryforwards were $ 1.2 billion, non-U.",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0006",
+   "question_type": "lookup",
+   "question": "What was JPMorgan Chase's net income for 2024?",
+   "expected_behaviour": "answer",
+   "expected_answer": "$58,471 million (about $58.5 billion).",
+   "evidence": [
+    {
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "evidence_text": "58,471"
+    }
+   ],
+   "notes": "",
+   "answer_text": "JPMorgan Chase reported net income of **$58,471 million** for fiscal year 2024【S8】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 6466,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "Year ended December 31, (in millions)\n\n|  | 2023 | 2022 |\n| --- | ---: | ---: |\n| Noninterest revenue | $65,816 | $66,510 |\n| Net interest income | 90,856 | 71,005 |\n| Net income | 48,665 | 41,089 |",
+     "truncated": false
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 5795,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "JPMorganChase’s current outlook for full-year 2025 should be viewed against the backdrop of the global and U.S. economies, financial markets activity, the geopolitical environment, the competitive environment, client and customer activity levels, and regulatory and legislative de",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 6468,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "(Table continued on next page) (Unaudited) 2024 Year ended December 31, (Taxable-equivalent interest and rates; in millions, except rates)\n\n|  | Average balance (f) | Interest (f) | Rate |\n| --- | ---: | ---: | ---: |\n| Assets |  |  |  |\n| Deposits with banks | $490,205 | $22,297",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 6473,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "(Table continued on next page) 2024 (Unaudited) Year ended December 31, (Taxable-equivalent interest and rates; in millions, except rates)\n\n|  | Average balance | Interest | Rate |\n| --- | ---: | ---: | ---: |\n| Interest-earning assets |  |  |  |\n| Deposits with banks: |  |  |  |",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 5842,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "2024 compared with 2023\n\nNet income was $24.8 billion, up 23%.\n\nNet revenue was $70.1 billion, up 9%.\n\nBanking & Payments revenue was $35.3 billion, up 11%.\n\n• Investment Banking revenue was $9.6 billion, up 36%. Investment Banking fees were up 37%, driven by higher fees across p",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 5870,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "(a) Included tax-equivalent adjustments, predominantly driven by tax-exempt income from municipal bonds, of $182 million, $211\n\nmillion and $235 million for the years ended December 31, 2024, 2023 and 2022, respectively.\n\n(b) Predominantly relates to the Firm's international cons",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 5789,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Financial performance of JPMorganChase Year ended December 31, (in millions, except per share data and ratios)\n\n|  | 2024 | 2023 | Change |\n| --- | ---: | ---: | ---: |\n| Selected income statement data |  |  |  |\n| Noninterest revenue | $84,973 | $68,837 | 23% |\n| Net interest in",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 6062,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": true,
+     "text": "Consolidated statements of income\n\nYear ended December 31, (in millions, except per share data)\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| Revenue |  |  |  |\n| Investment banking fees | $8,910 | $6,519 | $6,686 |\n| Principal transactions | 24,787 | 24,460 | 19,912 |\n| Lending- and deposit-related fees | 7,606 | 7,413 | 7,098 |\n| Asset management fees | 17,801 | 15,220 | 14,096 |\n| Commissions and other fees | 7,530 | 6,836 | 6,581 |\n| Investment securities losses | (1,021) | (3,180) | (2,380) |\n| Mortgage fees and related income | 1,401 | 1,176 | 1,250 |\n| Card income | 5,497 | 4,784 | 4,420 |\n| Other income | 12,462 | 5,609 | 4,322 |\n| Noninterest revenue | 84,973 | 68,837 | 61,985 |\n| Interest income | 193,933 | 170,588 | 92,807 |\n| Interest expense | 101,350 | 81,321 | 26,097 |\n| Net interest income | 92,583 | 89,267 | 66,710 |\n| Total net revenue | 177,556 | 158,104 | 128,695 |\n| Provision for credit losses | 10,678 | 9,320 | 6,389 |\n| Noninterest expense |  |  |  |\n| Compensation expense | 51,357 | 46,465 | 41,636 |\n| Occupancy expense | 5,026 | 4,590 | 4,696 |\n| Technology, communications and equipment expense | 9,831 | 9,246 | 9,358 |\n| Professional and outside services | 11,057 | 10,235 | 10,174 |\n| Marketing | 4,974 | 4,591 | 3,911 |\n| Other expense | 9,552 | 12,045 | 6,365 |\n| Total noninterest expense | 91,797 | 87,172 | 76,140 |\n| Income before income tax expense | 75,081 | 61,612 | 46,166 |\n| Income tax expense | 16,610 | 12,060 | 8,490 |\n| Net income | $58,471 | $49,552 | $37,676 |\n| Net income applicable to common stockholders | $56,868 | $47,760 | $35,892 |\n| Net income per common share data |  |  |  |\n| Basic earnings per share | $19.79 | $16.25 | $12.10 |\n| Diluted earnings per share | 19.75 | 16.23 | 12.09 |\n| Weighted-average basic shares | 2,873.9 | 2,938.6 | 2,965.8 |\n| Weighted-average diluted shares | 2,879.0 | 2,943.1 | 2,970.0 |",
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "question_id": "q0007",
+   "question_type": "table",
+   "question": "What was JPMorgan Chase's Standardized CET1 capital at December 31, 2025?",
+   "expected_behaviour": "answer",
+   "expected_answer": "$288,469 million.",
+   "evidence": [
+    {
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "evidence_text": "288,469"
+    }
+   ],
+   "notes": "",
+   "answer_text": "JPMorgan Chase’s Standardized CET1 capital at December 31, 2025 was **$288,469 million**【S2†L19-L21】【S3†L5-L7】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 7375,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "The following table presents the changes in CET1 capital, Tier 1 capital and Tier 2 capital for the year ended December 31, 2025.",
+     "truncated": false
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 7376,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 2,
+     "cited": true,
+     "text": "|  |  |\n| --- | ---: |\n| Year ended December 31, (in millions) | 2025 |\n| Standardized/Advanced CET1 capital at December 31, 2024 | $275,513 |\n| Net income applicable to common equity | 55,949 |\n| Dividends declared on common stock | (16,060) |\n| Net purchase of treasury stock | (30,573) |\n| Changes in additional paid-in capital | 203 |\n| Changes related to AOCI applicable to capital: |  |\n| Unrealized gains/(losses) on investment securities | 3,569 |\n| Translation adjustments, net of hedges (a) | 1,339 |\n| Fair value hedges | 64 |\n| Defined benefit pension and other postretirement employee benefit (“OPEB”) plans | 579 |\n| Changes related to other CET1 capital adjustments (b) | (2,114) |\n| Change in Standardized/Advanced CET1 capital | 12,956 |\n| Standardized/Advanced CET1 capital at December 31, 2025 | $288,469 |\n| Standardized/Advanced Tier 1 capital at December 31, 2024 | $294,881 |\n| Change in CET1 capital (b) | 12,956 |\n| Net redemptions of noncumulative perpetual preferred stock | (5) |\n| Other | (202) |\n| Change in Standardized/Advanced Tier 1 capital | 12,749 |\n| Standardized/Advanced Tier 1 capital at December 31, 2025 | $307,630 |\n| Standardized Tier 2 capital at December 31, 2024 | $30,708 |\n| Change in long-term debt and other instruments qualifying as Tier 2 (c) | 3,227 |\n| Change in qualifying allowance for credit losses (b) | 2,741 |\n| Other | (463) |\n| Change in Standardized Tier 2 capital | 5,505 |\n| Standardized Tier 2 capital at December 31, 2025 | $36,213 |\n| Standardized Total capital at December 31, 2025 | $343,843 |\n| Advanced Tier 2 capital at December 31, 2024 | $17,017 |\n| Change in long-term debt and other instruments qualifying as Tier 2 (c) | 3,227 |\n| Change in qualifying allowance for credit losses (b)(d) | 1,551 |\n| Other | (463) |\n| Change in Advanced Tier 2 capital | 4,315 |\n| Advanced Tier 2 capital at December 31, 2025 | $21,332 |\n| Advanced Total capital at December 31, 2025 | $328,962 |",
+     "truncated": false
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 7894,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": true,
+     "text": "December 31, 2025 (in millions, except ratios)\n\n|  | Standardized JPMorgan Chase & Co. | Standardized JPMorgan Chase Bank, N.A. | Advanced JPMorgan Chase & Co. | Advanced JPMorgan Chase Bank, N.A. |\n| --- | ---: | ---: | ---: | ---: |\n| Risk-based capital metrics: (a) |  |  |  |  |\n| CET1 capital | $288,469 | $294,804 | $288,469 | $294,804 |\n| Tier 1 capital | 307,630 | 294,807 | 307,630 | 294,807 |\n| Total capital | 343,843 | 317,684 | 328,962 (d) | 302,732 (d) |\n| Risk-weighted assets (b) | 1,981,692 | 1,928,039 | 2,045,249 (d) | 1,864,923 (d) |\n| CET1 capital ratio (c) | 14.6% | 15.3% | 14.1% | 15.8% |\n| Tier 1 capital ratio (c) | 15.5 | 15.3 | 15.0 | 15.8 |\n| Total capital ratio (c) | 17.4 | 16.5 | 16.1 | 16.2 |",
+     "truncated": false
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 7950,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "(Table continued on next page) 2025 (Unaudited) Year ended December 31, (Taxable-equivalent interest and rates; in millions, except rates)\n\n|  | Average balance | Interest | Rate |\n| --- | ---: | ---: | ---: |\n| Interest-earning assets |  |  |  |\n| Deposits with banks: |  |  |  |",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 7703,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "By remaining maturity December 31, 2025 (in millions)\n\n|  | Due in one year or less | Due after one year through five years | Due after five years through 10 years | Due after 10 years (c) | Total |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Available-for-sale securities |  |  ",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 7945,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "(Table continued on next page) (Unaudited) 2025 Year ended December 31, (Taxable-equivalent interest and rates; in millions, except rates)\n\n|  | Average balance (f) | Interest (f) | Rate |\n| --- | ---: | ---: | ---: |\n| Assets |  |  |  |\n| Deposits with banks | $386,384 | $13,099",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 7704,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "By remaining maturity December 31, 2025 (in millions)\n\n|  | Due in one year or less | Due after one year through five years | Due after five years through 10 years | Due after 10 years (c) | Total |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| U.S. Treasury and government agencie",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 7895,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "December 31, 2024 (in millions, except ratios)\n\n|  | Standardized JPMorgan Chase & Co. | Standardized JPMorgan Chase Bank, N.A. | Advanced JPMorgan Chase & Co. | Advanced JPMorgan Chase Bank, N.A. |\n| --- | ---: | ---: | ---: | ---: |\n| Risk-based capital metrics: (a) |  |  |  | ",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0008",
+   "question_type": "unanswerable",
+   "question": "What was Tesla's total revenue in 2024?",
+   "expected_behaviour": "refuse",
+   "expected_answer": "The documents do not include Tesla's filings, so this cannot be answered from them.",
+   "evidence": [],
+   "notes": "",
+   "answer_text": "INSUFFICIENT_EVIDENCE: The provided sources do not contain any information about Tesla's total revenue for 2024.",
+   "error": null,
+   "refused": true,
+   "scores": {
+    "evidence_recall": null,
+    "numbers_matched": 0,
+    "numbers_expected": 0,
+    "numbers_correct": null,
+    "behaviour_correct": true,
+    "citation_supported": null,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 426,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "Research and Development\n\nThe growth in R&D expense during 2024 compared to 2023 was driven primarily by increases in headcount-related expenses.\n\nSelling, General and Administrative\n\nSelling, general and administrative expense increased $1.2 billion during 2024 compared to 2023.",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 10823,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "The following table outlines the expected future recognition of unearned revenue as of June 30, 2024:\n\n|  |  |\n| --- | ---: |\n| (In millions) |  |\n| Three Months Ending |  |\n| September 30, 2024 | $22,529 |\n| December 31, 2024 | 17,664 |\n| March 31, 2025 | 12,076 |\n| June 30, 202",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 13796,
+     "company_ticker": "XOM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "(millions of dollars)\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| Sales and other operating revenue | (661) | 986 | (1,763) |\n| Crude oil and product purchases | 3 | 79 | 314 |\n| Total | (658) | 1,065 | (1,449) |",
+     "truncated": false
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 10924,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Unearned revenue by segment was as follows:\n\n(In millions) June 30,\n\n|  | 2024 | 2023 |\n| --- | ---: | ---: |\n| Productivity and Business Processes | $30,879 | $27,572 |\n| Intelligent Cloud | 23,117 | 21,563 |\n| More Personal Computing | 6,188 | 4,678 |\n| Total | $60,184 | $53,81",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 447,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\n\nTotal net sales include $ 7.7 billion of revenue recognized in 2024 that was included in deferred revenue as of September 30, 2023, $ 8.2 billion of reve",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 13849,
+     "company_ticker": "XOM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "The Corporation classifies interest on income tax-related balances as interest expense or interest income and classifies tax-related penalties as operating expense.\n\nFor 2024, 2023, and 2022, the Corporation's net interest expense on income tax reserves was $ 142 million, $ 60 mi",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 10954,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Segment revenue and operating income were as follows during the periods presented:\n\n(In millions) Year Ended June 30,\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| Revenue |  |  |  |\n| Productivity and Business Processes | $77,728 | $69,274 | $63,364 |\n| Intelligent C",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 10926,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "Revenue allocated to remaining performance obligations, which includes unearned revenue and amounts that will be invoiced and recognized as revenue in future periods, was $ 275 billion as of June 30, 2024, of which $ 269 billion is related to the commercial portion of revenue. We",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0009",
+   "question_type": "unanswerable",
+   "question": "How much revenue did Apple's electric car business generate in fiscal 2024?",
+   "expected_behaviour": "refuse",
+   "expected_answer": "Apple's fiscal 2024 10-K reports no electric car business or revenue from one, so this cannot be answered from the documents.",
+   "evidence": [],
+   "notes": "",
+   "answer_text": "INSUFFICIENT_EVIDENCE: The provided sources do not contain any information about revenue from an electric car business for fiscal 2024.",
+   "error": null,
+   "refused": true,
+   "scores": {
+    "evidence_recall": null,
+    "numbers_matched": 0,
+    "numbers_expected": 0,
+    "numbers_correct": null,
+    "behaviour_correct": true,
+    "citation_supported": null,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 426,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "Research and Development\n\nThe growth in R&D expense during 2024 compared to 2023 was driven primarily by increases in headcount-related expenses.\n\nSelling, General and Administrative\n\nSelling, general and administrative expense increased $1.2 billion during 2024 compared to 2023.",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 447,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\n\nTotal net sales include $ 7.7 billion of revenue recognized in 2024 that was included in deferred revenue as of September 30, 2023, $ 8.2 billion of reve",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 465,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "The provision for income taxes for 2024, 2023 and 2022, consisted of the following (in millions):\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| Federal: |  |  |  |\n| Current | $5,571 | $9,445 | $7,890 |\n| Deferred | (3,080) | (3,644) | (2,265) |\n| Total | 2,491 | 5,80",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 421,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\n\niPhone\n\niPhone net sales were relatively flat during 2024 compared to 2023.\n\nMac\n\nMac net sales increased during 2024 compared to 2023 due primarily to h",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 488,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "|  |  |\n| --- | ---: |\n| 2025 | $3,206 |\n| 2026 | 2,440 |\n| 2027 | 1,156 |\n| 2028 | 3,121 |\n| 2029 | 633 |\n| Thereafter | 670 |\n| Total | $11,226 |",
+     "truncated": false
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 491,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "The following table shows information by reportable segment for 2024, 2023 and 2022 (in millions):\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| Americas: |  |  |  |\n| Net sales | $167,045 | $162,560 | $169,658 |\n| Operating income | $67,656 | $60,508 | $62,683 |\n| Eu",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 495,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| Net sales: |  |  |  |\n| U.S. | $142,196 | $138,573 | $147,859 |\n| China (1) | 66,952 | 72,559 | 74,200 |\n| Other countries | 181,887 | 172,153 | 172,269 |\n| Total net sales | $391,035 | $383,285 | $394,328 |",
+     "truncated": false
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 459,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "Depreciation expense on property, plant and equipment was $ 8.2 billion, $ 8.5 billion and $ 8.7 billion during 2024, 2023 and 2022, respectively.\n\nNote 6 – Consolidated Financial Statement Details\n\nThe following tables show the Company’s consolidated financial statement details ",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0010",
+   "question_type": "false_premise",
+   "question": "Why did Apple's total net sales fall by 10% in fiscal 2024?",
+   "expected_behaviour": "correct_premise",
+   "expected_answer": "They did not fall: total net sales rose about 2%, from $383,285 million in fiscal 2023 to $391,035 million in fiscal 2024.",
+   "evidence": [
+    {
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "evidence_text": "391,035"
+    },
+    {
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "evidence_text": "383,285"
+    }
+   ],
+   "notes": "",
+   "answer_text": "The premise is incorrect – Apple’s total net sales did not fall 10 % in fiscal 2024.  Net sales were $391,035 million in FY 2024, which is a 2 % increase versus $383,285 million in FY 2023 and a 2 % decline versus $394,328 million in FY 2022【S2】【S3】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 2,
+    "numbers_expected": 2,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 421,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\n\niPhone\n\niPhone net sales were relatively flat during 2024 compared to 2023.\n\nMac\n\nMac net sales increased during 2024 compared to 2023 due primarily to h",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 495,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 2,
+     "cited": true,
+     "text": "|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| Net sales: |  |  |  |\n| U.S. | $142,196 | $138,573 | $147,859 |\n| China (1) | 66,952 | 72,559 | 74,200 |\n| Other countries | 181,887 | 172,153 | 172,269 |\n| Total net sales | $391,035 | $383,285 | $394,328 |",
+     "truncated": false
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 420,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": true,
+     "text": "The following table shows net sales by category for 2024, 2023 and 2022 (dollars in millions):\n\n|  | 2024 | Change | 2023 | Change | 2022 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| iPhone | $201,183 | —% | $200,583 | (2)% | $205,489 |\n| Mac | 29,984 | 2% | 29,357 | (27)% | 40,177 |\n| iPad | 26,694 | (6)% | 28,300 | (3)% | 29,292 |\n| Wearables, Home and Accessories | 37,005 | (7)% | 39,845 | (3)% | 41,241 |\n| Services (1) | 96,169 | 13% | 85,200 | 9% | 78,129 |\n| Total net sales | $391,035 | 2% | $383,285 | (3)% | $394,328 |",
+     "truncated": false
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 446,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Net sales disaggregated by significant products and services for 2024, 2023 and 2022 were as follows (in millions):\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| iPhone | $201,183 | $200,583 | $205,489 |\n| Mac | 29,984 | 29,357 | 40,177 |\n| iPad | 26,694 | 28,300 | 29",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 419,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "Americas\n\nAmericas net sales increased during 2024 compared to 2023 due primarily to higher net sales of Services.\n\nEurope\n\nEurope net sales increased during 2024 compared to 2023 due primarily to higher net sales of Services and iPhone.\n\nGreater China\n\nGreater China net sales de",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 418,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "The following table shows net sales by reportable segment for 2024, 2023 and 2022 (dollars in millions):\n\n|  | 2024 | Change | 2023 | Change | 2022 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Americas | $167,045 | 3% | $162,560 | (4)% | $169,658 |\n| Europe | 101,328 | 7% | 94,",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 417,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations\n\nThe following discussion should be read in conjunction with the consolidated financial statements and accompanying notes included in Part II, Item 8 of this Form 10-K. This Item general",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 447,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\n\nTotal net sales include $ 7.7 billion of revenue recognized in 2024 that was included in deferred revenue as of September 30, 2023, $ 8.2 billion of reve",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0011",
+   "question_type": "false_premise",
+   "question": "Why did JPMorgan Chase's net income double in 2025?",
+   "expected_behaviour": "correct_premise",
+   "expected_answer": "It did not double: net income fell about 2.4%, from $58,471 million in 2024 to $57,048 million in 2025.",
+   "evidence": [
+    {
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "evidence_text": "57,048"
+    },
+    {
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "evidence_text": "58,471"
+    }
+   ],
+   "notes": "",
+   "answer_text": "The premise is incorrect – JPMorgan Chase’s net income did not double in 2025. The firm reported net income of **$57.0 billion for 2025**, which was **2 % lower than the $58.5 billion reported for 2024**【S4】 (the detailed income‑statement table shows $57,048 million in 2025 versus $58,471 million in 2024)【S5】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 2,
+    "numbers_expected": 2,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 7318,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "(a) In the second quarter of 2025, amounts were reclassified from Other to Global Corporate Banking & Global Investment Banking reflecting the subsequent alignment of certain business activities after the Firm’s business segment reorganization in the second quarter of 2024. Prior",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 7142,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 1",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "Item 1. Business.\n\nOverview\n\nJPMorgan Chase & Co. (“JPMorganChase” or the “Firm”, NYSE: JPM), a financial holding company incorporated under Delaware law in 1968, is a leading financial services firm based in the United States of America (“U.S.”), with operations worldwide. JPMor",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 7261,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Annual report",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "December 31, (in dollars)\n\n|  | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| JPMorganChase | $100.00 | $127.73 | $111.64 | $145.96 | $210.58 | $289.18 |\n| KBW Bank Index | 100.00 | 138.34 | 108.74 | 107.77 | 147.86 | 196.02 |\n| S&P",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 7267,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 4,
+     "cited": true,
+     "text": "(a) As of January 1, 2025, the benefit from the CECL capital transition provision had been fully phased out. For the year ended December 31, 2024, the ratios reflected the CECL capital transition provisions. Refer to Note 27 for additional information.\n\n(b) As of December 31, 2025, the Advanced risk-based ratios became more binding on the Firm than the Standardized risk-based ratios. Refer to Capital Risk Management on pages 89–99 for additional information.\n\n(c) NII and NIR refer to net interest income and noninterest revenue, respectively.\n\n(d) Markets consists of CIB's Fixed Income Markets and Equity Markets businesses.The Firm assesses the performance of its Markets business on a total net revenue basis, as revenues in NII generally have offsets across other revenue lines, primarily Principal transactions revenue.\n\nApple Card transaction: On January 7, 2026, JPMorganChase announced that Chase will become the new issuer of Apple Card. The Firm entered into a forward purchase commitment on December 30, 2025 to acquire the Apple credit card portfolio, with an expected closing in approximately 24 months (the “Apple Card transaction”).\n\nRefer to CCB segment results on pages 65–68, Capital Risk Management on pages 89–99 and Notes 4, 13, 27 and 28 for additional information.\n\nComparisons noted in the sections below are for the full year of 2025 versus the full year of 2024, unless otherwise specified.\n\nFirmwide overview\n\nJPMorganChase reported net income of $57.0 billion for 2025, down 2%, earnings per share of $20.02, ROE of 17% and ROTCE of 20%.\n\n• Total net revenue was $182.4 billion, up 3%, reflecting:\n\n– Net interest income (“NII”) of $95.4 billion, up 3%, driven by higher Markets net interest income, higher revolving balances in Card Services, higher wholesale deposit balances, and the impact of investment securities activity. These factors were largely offset by deposit margin compression and the impact of lower rates. NII excluding Markets was $92.6 billion, flat when compared with the prior year.",
+     "truncated": false
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 7266,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 5,
+     "cited": true,
+     "text": "Financial performance of JPMorganChase Year ended December 31, (in millions, except per share data and ratios)\n\n|  | 2025 | 2024 | Change |\n| --- | ---: | ---: | ---: |\n| Selected income statement data |  |  |  |\n| Noninterest revenue | $87,004 | $84,973 | 2% |\n| Net interest income | 95,443 | 92,583 | 3 |\n| Total net revenue | 182,447 | 177,556 | 3 |\n| Total noninterest expense | 95,640 | 91,797 | 4 |\n| Pre-provision profit | 86,807 | 85,759 | 1 |\n| Provision for credit losses | 14,212 | 10,678 | 33 |\n| Net income | 57,048 | 58,471 | (2) |\n| Diluted earnings per share | 20.02 | 19.75 | 1 |\n| Selected ratios and metrics |  |  |  |\n| Return on common equity | 17% | 18% |  |\n| Return on tangible common equity | 20 | 22 |  |\n| Book value per share | $126.99 | $116.07 | 9 |\n| Tangible book value per share | 107.56 | 97.3 | 11 |\n| Capital ratios - Standardized (a)(b) |  |  |  |\n| CET1 capital | 14.6% | 15.7% |  |\n| Tier 1 capital | 15.5 | 16.8 |  |\n| Total capital | 17.4 | 18.5 |  |\n| Memo: |  |  |  |\n| NII excluding Markets (c) | $92,591 | $92,419 | — |\n| NIR excluding Markets (c) | 57,208 | 58,167 | (2) |\n| Markets (d) | 35,782 | 30,007 | 19 |\n| Total net revenue - managed basis | $185,581 | $180,593 | 3% |\n\n_Note: some rows have fewer or more values than columns; their column positions may be inaccurate._",
+     "truncated": false
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 7346,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "(a) Included taxable-equivalent adjustments, predominantly driven by tax-exempt income from municipal bonds, of $154 million,\n\n$182 million and $211 million for the years ended December 31, 2025, 2024 and 2023, respectively.\n\n(b) Included FDIC special assessment accrual releases ",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 7945,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "(Table continued on next page) (Unaudited) 2025 Year ended December 31, (Taxable-equivalent interest and rates; in millions, except rates)\n\n|  | Average balance (f) | Interest (f) | Rate |\n| --- | ---: | ---: | ---: |\n| Assets |  |  |  |\n| Deposits with banks | $386,384 | $13,099",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 7317,
+     "company_ticker": "JPM",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "Selected income statement data Year ended December 31, (in millions)\n\n|  | 2025 | 2024 | 2023 |\n| --- | ---: | ---: | ---: |\n| Banking & Payments revenue by client coverage segment |  |  |  |\n| Global Corporate Banking & Global Investment Banking (a) | $25,285 | $23,780 | $20,847",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0012",
+   "question_type": "cross_company",
+   "question": "Which was larger in fiscal 2024: Apple's total net sales or JPMorgan Chase's total net revenue?",
+   "expected_behaviour": "answer",
+   "expected_answer": "Apple's: $391,035 million versus JPMorgan Chase's $177,556 million.",
+   "evidence": [
+    {
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "evidence_text": "391,035"
+    },
+    {
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "evidence_text": "177,556"
+    }
+   ],
+   "notes": "",
+   "answer_text": "Apple’s total net sales in fiscal 2024 were $391,035 million [ S5 ]. JPMorgan Chase’s total net revenue in fiscal 2024 was $177,556 million [ S8 ]. Because $391,035 million > $177,556 million, Apple’s total net sales were larger than JPMorgan Chase’s total net revenue.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 2,
+    "numbers_expected": 2,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": false,
+    "layout_vector_ideal": false,
+    "layout_hybrid_ideal_k16": false,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 421,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\n\niPhone\n\niPhone net sales were relatively flat during 2024 compared to 2023.\n\nMac\n\nMac net sales increased during 2024 compared to 2023 due primarily to h",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 5842,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "2024 compared with 2023\n\nNet income was $24.8 billion, up 23%.\n\nNet revenue was $70.1 billion, up 9%.\n\nBanking & Payments revenue was $35.3 billion, up 11%.\n\n• Investment Banking revenue was $9.6 billion, up 36%. Investment Banking fees were up 37%, driven by higher fees across p",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 447,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\n\nTotal net sales include $ 7.7 billion of revenue recognized in 2024 that was included in deferred revenue as of September 30, 2023, $ 8.2 billion of reve",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 5656,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 1",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "Item 1. Business.\n\nOverview\n\nJPMorgan Chase & Co. (“JPMorganChase” or the “Firm”, NYSE: JPM), a financial holding company incorporated under Delaware law in 1968, is a leading financial services firm based in the United States of America (“U.S.”), with operations worldwide. JPMor",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 495,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": true,
+     "text": "|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| Net sales: |  |  |  |\n| U.S. | $142,196 | $138,573 | $147,859 |\n| China (1) | 66,952 | 72,559 | 74,200 |\n| Other countries | 181,887 | 172,153 | 172,269 |\n| Total net sales | $391,035 | $383,285 | $394,328 |",
+     "truncated": false
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 6466,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "Year ended December 31, (in millions)\n\n|  | 2023 | 2022 |\n| --- | ---: | ---: |\n| Noninterest revenue | $65,816 | $66,510 |\n| Net interest income | 90,856 | 71,005 |\n| Net income | 48,665 | 41,089 |",
+     "truncated": false
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 418,
+     "company_ticker": "AAPL",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "The following table shows net sales by reportable segment for 2024, 2023 and 2022 (dollars in millions):\n\n|  | 2024 | Change | 2023 | Change | 2022 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Americas | $167,045 | 3% | $162,560 | (4)% | $169,658 |\n| Europe | 101,328 | 7% | 94,",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 5789,
+     "company_ticker": "JPM",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": true,
+     "text": "Financial performance of JPMorganChase Year ended December 31, (in millions, except per share data and ratios)\n\n|  | 2024 | 2023 | Change |\n| --- | ---: | ---: | ---: |\n| Selected income statement data |  |  |  |\n| Noninterest revenue | $84,973 | $68,837 | 23% |\n| Net interest income | 92,583 | 89,267 | 4 |\n| Total net revenue | 177,556 | 158,104 | 12 |\n| Total noninterest expense | 91,797 | 87,172 | 5 |\n| Pre-provision profit | 85,759 | 70,932 | 21 |\n| Provision for credit losses | 10,678 | 9,320 | 15 |\n| Net income | 58,471 | 49,552 | 18 |\n| Diluted earnings per share | 19.75 | 16.23 | 22 |\n| Selected ratios and metrics |  |  |  |\n| Return on common equity | 18% | 17% |  |\n| Return on tangible common equity | 22 | 21 |  |\n| Book value per share | $116.07 | $104.45 | 11 |\n| Tangible book value per share | 97.3 | 86.08 | 13 |\n| Capital ratios (a)(b) |  |  |  |\n| CET1 capital | 15.7% | 15.0% |  |\n| Tier 1 capital | 16.8 | 16.6 |  |\n| Total capital | 18.5 | 18.5 |  |\n| Memo: |  |  |  |\n| NII excluding Markets (c) | $92,419 | $90,041 | 3 |\n| NIR excluding Markets (c) | 58,167 | 44,361 | 31 |\n| Markets (c) | 30,007 | 27,964 | 7 |\n| Total net revenue - managed basis | $180,593 | $162,366 | 11 |\n\n_Note: some rows have fewer or more values than columns; their column positions may be inaccurate._",
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "question_id": "q0013",
+   "question_type": "lookup",
+   "question": "What was Microsoft's total revenue in fiscal year 2025?",
+   "expected_behaviour": "answer",
+   "expected_answer": "Microsoft's total revenue in fiscal 2025 (year ended June 30, 2025) was $281,724 million (about $281.7 billion).",
+   "evidence": [
+    {
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "evidence_text": "281,724"
+    }
+   ],
+   "notes": "",
+   "answer_text": "Microsoft’s total revenue for fiscal year 2025 was **$281,724 million**【S2】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 11351,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "Unearned revenue by segment was as follows:\n\n(In millions) June 30,\n\n|  | 2025 | 2024 |\n| --- | ---: | ---: |\n| Productivity and Business Processes | $50,567 | $43,599 |\n| Intelligent Cloud | 14,022 | 13,683 |\n| More Personal Computing | 2,676 | 2,902 |\n| Total | $67,265 | $60,18",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 11382,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 2,
+     "cited": true,
+     "text": "PART II\n\nItem 8\n\nRevenue, classified by significant product and service offerings, was as follows:\n\n(In millions) Year Ended June 30,\n\n|  | 2025 | 2024 | 2023 |\n| --- | ---: | ---: | ---: |\n| Server products and cloud services | $98,435 | $79,828 | $65,007 |\n| Microsoft 365 Commercial products and cloud services | 87,767 | 76,969 | 66,949 |\n| Gaming | 23,455 | 21,503 | 15,466 |\n| LinkedIn | 17,812 | 16,372 | 14,989 |\n| Windows and Devices | 17,314 | 17,026 | 17,147 |\n| Search and news advertising | 13,878 | 12,306 | 12,125 |\n| Dynamics products and cloud services | 7,827 | 6,831 | 5,796 |\n| Enterprise and partner services | 7,760 | 7,594 | 7,900 |\n| Microsoft 365 Consumer products and cloud services | 7,404 | 6,648 | 6,417 |\n| Other | 72 | 45 | 119 |\n| Total | $281,724 | $245,122 | $211,915 |",
+     "truncated": false
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 11241,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "Fiscal Year 2025 Compared with Fiscal Year 2024\n\nRevenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. Mo",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 11259,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "The following table outlines the expected future recognition of unearned revenue as of June 30, 2025:\n\n|  |  |\n| --- | ---: |\n| (In millions) |  |\n| Three Months Ending |  |\n| September 30, 2025 | $25,191 |\n| December 31, 2025 | 19,733 |\n| March 31, 2026 | 13,742 |\n| June 30, 202",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 11328,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "(In millions, except per share amounts) Year Ended June 30,\n\n|  | 2024 | 2023 |\n| --- | ---: | ---: |\n| Revenue | $247,442 | $219,790 |\n| Net income | 88,308 | 71,383 |\n| Diluted earnings per share | 11.82 | 9.55 |",
+     "truncated": false
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 11379,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "No sales to an individual customer or country other than the United States accounted for more than 10% of revenue for fiscal years 2025, 2024, or 2023. Revenue, classified by the major geographic areas in which our customers were located, was as follows:",
+     "truncated": false
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 11240,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "SUMMARY RESULTS OF OPERATIONS\n\n(In millions, except percentages and per share amounts)\n\n|  | 2025 | 2024 | Percentage Change |\n| --- | ---: | ---: | ---: |\n| Revenue | $281,724 | $245,122 | 15% |\n| Gross margin | 193,893 | 171,008 | 13% |\n| Operating income | 128,528 | 109,433 | ",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 11322,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "During fiscal years 2025, 2024, and 2023, depreciation expense was $ 22.0 billion, $ 15.2 billion, and $ 11.0 billion, respectively.\n\nAs of June 30, 2025, 2024, and 2023, purchases of property and equipment remaining in accounts payable were $ 6.9 billion, $ 4.3 billion, and $ 3.",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0014",
+   "question_type": "calculation",
+   "question": "By what percentage did Microsoft's total revenue grow in fiscal 2025 compared with fiscal 2024?",
+   "expected_behaviour": "answer",
+   "expected_answer": "About 14.9%: from $245,122 million in fiscal 2024 to $281,724 million in fiscal 2025, i.e. (281,724 - 245,122) / 245,122 = 14.9%.",
+   "evidence": [
+    {
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "evidence_text": "281,724"
+    },
+    {
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "evidence_text": "245,122"
+    }
+   ],
+   "notes": "Tolerance accepts a rounded 15%.",
+   "answer_text": "Microsoft’s total revenue grew **15%** in fiscal 2025 compared with fiscal 2024 [ S5 ].",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 11241,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "Fiscal Year 2025 Compared with Fiscal Year 2024\n\nRevenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. Mo",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 11379,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "No sales to an individual customer or country other than the United States accounted for more than 10% of revenue for fiscal years 2025, 2024, or 2023. Revenue, classified by the major geographic areas in which our customers were located, was as follows:",
+     "truncated": false
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 11351,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "Unearned revenue by segment was as follows:\n\n(In millions) June 30,\n\n|  | 2025 | 2024 |\n| --- | ---: | ---: |\n| Productivity and Business Processes | $50,567 | $43,599 |\n| Intelligent Cloud | 14,022 | 13,683 |\n| More Personal Computing | 2,676 | 2,902 |\n| Total | $67,265 | $60,18",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 11245,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Research and Development\n\n(In millions, except percentages)\n\n|  | 2025 | 2024 | Percentage Change |\n| --- | ---: | ---: | ---: |\n| Research and development | $32,488 | $29,510 | 10% |\n| As a percent of revenue | 12% | 12% | 0ppt |",
+     "truncated": false
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 11240,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 5,
+     "cited": true,
+     "text": "SUMMARY RESULTS OF OPERATIONS\n\n(In millions, except percentages and per share amounts)\n\n|  | 2025 | 2024 | Percentage Change |\n| --- | ---: | ---: | ---: |\n| Revenue | $281,724 | $245,122 | 15% |\n| Gross margin | 193,893 | 171,008 | 13% |\n| Operating income | 128,528 | 109,433 | 17% |\n| Net income | 101,832 | 88,136 | 16% |\n| Diluted earnings per share | 13.64 | 11.80 | 16% |",
+     "truncated": false
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 11243,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "Reportable Segments\n\nFiscal Year 2025 Compared with Fiscal Year 2024\n\nProductivity and Business Processes\n\nRevenue increased $14.0 billion or 13%.\n\n•\n\nMicrosoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud reven",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 11250,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "General and Administrative\n\n(In millions, except percentages)\n\n|  | 2025 | 2024 | Percentage Change |\n| --- | ---: | ---: | ---: |\n| General and administrative | $7,223 | $7,609 | (5)% |\n| As a percent of revenue | 3% | 3% | 0ppt |",
+     "truncated": false
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 11254,
+     "company_ticker": "MSFT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "PART II\n\nItem 7\n\nFiscal Year 2025 Compared with Fiscal Year 2024\n\nInterest and dividends income decreased primarily due to lower portfolio balances. Interest expense decreased primarily due to maturities of commercial paper and higher capitalization of debt interest expense, offs",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0015",
+   "question_type": "lookup",
+   "question": "What were Amazon's total net sales in 2024?",
+   "expected_behaviour": "answer",
+   "expected_answer": "Amazon's total net sales in 2024 were $637,959 million (about $638.0 billion).",
+   "evidence": [
+    {
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "evidence_text": "637,959"
+    }
+   ],
+   "notes": "Amazon's tables list years oldest-first (2022 | 2023 | 2024).",
+   "answer_text": "Amazon’s total consolidated net sales for fiscal 2024 were **$637,959 million**【S2】【S3】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 1338,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "Sales increased 11% in 2024, compared to the prior year. Changes in foreign exchange rates reduced net sales by $2.3 billion in 2024. For a discussion of the effect of foreign exchange rates on sales growth, see “Effect of Foreign Exchange Rates” below.\n\nNorth America sales incre",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 1451,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 2,
+     "cited": true,
+     "text": "Table of Contents\n\nNet sales by groups of similar products and services, which also have similar economic characteristics, is as follows (in millions):\n\nYear Ended December 31,\n\n|  | 2022 | 2023 | 2024 |\n| --- | ---: | ---: | ---: |\n| Net Sales: |  |  |  |\n| Online stores (1) | $220,004 | $231,872 | $247,029 |\n| Physical stores (2) | 18,963 | 20,030 | 21,215 |\n| Third-party seller services (3) | 117,716 | 140,053 | 156,146 |\n| Advertising services (4) | 37,739 | 46,906 | 56,214 |\n| Subscription services (5) | 35,218 | 40,209 | 44,374 |\n| AWS | 80,096 | 90,757 | 107,556 |\n| Other (6) | 4,247 | 4,958 | 5,425 |\n| Consolidated | $513,983 | $574,785 | $637,959 |",
+     "truncated": false
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 1337,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": true,
+     "text": "Year Ended December 31,\n\n|  | 2023 | 2024 |\n| --- | ---: | ---: |\n| Net Sales: |  |  |\n| North America | $352,828 | $387,497 |\n| International | 131,200 | 142,906 |\n| AWS | 90,757 | 107,556 |\n| Consolidated | $574,785 | $637,959 |\n| Year-over-year Percentage Growth: |  |  |\n| North America | 12% | 10% |\n| International | 11 | 9 |\n| AWS | 13 | 19 |\n| Consolidated | 12 | 11 |\n| Year-over-year Percentage Growth, excluding the effect of foreign exchange rates: |  |  |\n| North America | 12% | 10% |\n| International | 11 | 10 |\n| AWS | 13 | 19 |\n| Consolidated | 12 | 11 |\n| Net Sales Mix: |  |  |\n| North America | 61% | 61% |\n| International | 23 | 22 |\n| AWS | 16 | 17 |\n| Consolidated | 100% | 100% |",
+     "truncated": false
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 1457,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Property and equipment, net by segment is as follows (in millions):\n\nDecember 31,\n\n|  | 2022 | 2023 | 2024 |\n| --- | ---: | ---: | ---: |\n| North America | $90,076 | $93,632 | $103,041 |\n| International | 23,347 | 24,357 | 25,618 |\n| AWS | 60,324 | 72,701 | 110,683 |\n| Corporate ",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 1452,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "___________________\n\n(1) Includes product sales and digital media content where we record revenue gross. We leverage our retail infrastructure to offer a wide selection of consumable and durable goods that includes media products available in both a physical and digital format, s",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 1461,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "Year Ended December 31,\n\n|  | 2022 | 2023 | 2024 |\n| --- | ---: | ---: | ---: |\n| North America | $11,565 | $13,678 | $14,285 |\n| International | 3,483 | 4,016 | 4,462 |\n| AWS | 9,876 | 12,531 | 13,320 |\n| Consolidated | $24,924 | $30,225 | $32,067 |",
+     "truncated": false
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 1459,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Year Ended December 31,\n\n|  | 2022 | 2023 | 2024 |\n| --- | ---: | ---: | ---: |\n| North America (1) | $23,682 | $17,529 | $24,348 |\n| International (1) | 6,711 | 4,144 | 6,643 |\n| AWS (2) | 27,755 | 24,843 | 53,267 |\n| Corporate | 2,688 | 1,828 | 1,494 |\n| Consolidated | $60,836 ",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 1453,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "Year Ended December 31,\n\n|  | 2022 | 2023 | 2024 |\n| --- | ---: | ---: | ---: |\n| United States | $356,113 | $395,637 | $438,015 |\n| Germany | 33,598 | 37,588 | 40,856 |\n| United Kingdom | 30,074 | 33,591 | 37,855 |\n| Japan | 24,396 | 26,002 | 27,401 |\n| Rest of world | 69,802 | ",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0016",
+   "question_type": "multi_year",
+   "question": "How did AWS net sales change from 2023 to 2024?",
+   "expected_behaviour": "answer",
+   "expected_answer": "AWS net sales rose from $90,757 million in 2023 to $107,556 million in 2024, an increase of $16,799 million (about 18.5%; Amazon reports 19% growth).",
+   "evidence": [
+    {
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "evidence_text": "107,556"
+    },
+    {
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "evidence_text": "90,757"
+    }
+   ],
+   "notes": "Distractor: AWS operating income (24,631 / 39,834) appears in a similar table. Tolerance accepts the reported 19%.",
+   "answer_text": "AWS net sales rose from $90,757 million in 2023 to $107,556 million in 2024, an increase of $107,556 million − $90,757 million = $16,799 million, which represents a 19% year‑over‑year growth【S3】【S4】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 3,
+    "numbers_expected": 3,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 1338,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "Sales increased 11% in 2024, compared to the prior year. Changes in foreign exchange rates reduced net sales by $2.3 billion in 2024. For a discussion of the effect of foreign exchange rates on sales growth, see “Effect of Foreign Exchange Rates” below.\n\nNorth America sales incre",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 1375,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "We had previously increased the useful life of our servers from five years to six years effective January 1, 2024. The effect of this change for the year ended December 31, 2024, based on servers that were included in “Property and equipment,\n\nTable of Contents\n\nnet” as of Decemb",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 1451,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": true,
+     "text": "Table of Contents\n\nNet sales by groups of similar products and services, which also have similar economic characteristics, is as follows (in millions):\n\nYear Ended December 31,\n\n|  | 2022 | 2023 | 2024 |\n| --- | ---: | ---: | ---: |\n| Net Sales: |  |  |  |\n| Online stores (1) | $220,004 | $231,872 | $247,029 |\n| Physical stores (2) | 18,963 | 20,030 | 21,215 |\n| Third-party seller services (3) | 117,716 | 140,053 | 156,146 |\n| Advertising services (4) | 37,739 | 46,906 | 56,214 |\n| Subscription services (5) | 35,218 | 40,209 | 44,374 |\n| AWS | 80,096 | 90,757 | 107,556 |\n| Other (6) | 4,247 | 4,958 | 5,425 |\n| Consolidated | $513,983 | $574,785 | $637,959 |",
+     "truncated": false
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 1337,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": true,
+     "text": "Year Ended December 31,\n\n|  | 2023 | 2024 |\n| --- | ---: | ---: |\n| Net Sales: |  |  |\n| North America | $352,828 | $387,497 |\n| International | 131,200 | 142,906 |\n| AWS | 90,757 | 107,556 |\n| Consolidated | $574,785 | $637,959 |\n| Year-over-year Percentage Growth: |  |  |\n| North America | 12% | 10% |\n| International | 11 | 9 |\n| AWS | 13 | 19 |\n| Consolidated | 12 | 11 |\n| Year-over-year Percentage Growth, excluding the effect of foreign exchange rates: |  |  |\n| North America | 12% | 10% |\n| International | 11 | 10 |\n| AWS | 13 | 19 |\n| Consolidated | 12 | 11 |\n| Net Sales Mix: |  |  |\n| North America | 61% | 61% |\n| International | 23 | 22 |\n| AWS | 16 | 17 |\n| Consolidated | 100% | 100% |",
+     "truncated": false
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 1345,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "Operating income was $36.9 billion and $68.6 billion for 2023 and 2024. We believe that operating income is a more meaningful measure than gross profit and gross margin due to the diversity of our product categories and services. For more information on the operating expenses tha",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 1342,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "We seek to invest efficiently in numerous areas of technology and infrastructure so we may continue to enhance the customer experience and improve our process efficiency through rapid technology developments, while operating at an ever increasing scale. Our technology and infrast",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 1457,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Property and equipment, net by segment is as follows (in millions):\n\nDecember 31,\n\n|  | 2022 | 2023 | 2024 |\n| --- | ---: | ---: | ---: |\n| North America | $90,076 | $93,632 | $103,041 |\n| International | 23,347 | 24,357 | 25,618 |\n| AWS | 60,324 | 72,701 | 110,683 |\n| Corporate ",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 1461,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "Year Ended December 31,\n\n|  | 2022 | 2023 | 2024 |\n| --- | ---: | ---: | ---: |\n| North America | $11,565 | $13,678 | $14,285 |\n| International | 3,483 | 4,016 | 4,462 |\n| AWS | 9,876 | 12,531 | 13,320 |\n| Consolidated | $24,924 | $30,225 | $32,067 |",
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "question_id": "q0017",
+   "question_type": "table",
+   "question": "What were Walmart's total revenues for fiscal year 2025?",
+   "expected_behaviour": "answer",
+   "expected_answer": "Walmart's total revenues for fiscal 2025 (year ended January 31, 2025) were $680,985 million (about $681.0 billion).",
+   "evidence": [
+    {
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "evidence_text": "680,985"
+    }
+   ],
+   "notes": "",
+   "answer_text": "Walmart’s total revenues were **$680,985 million** for fiscal year 2025【S3】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": false,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 12577,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "Net sales for the Walmart U.S. segment increased $20.6 billion or 4.7% and $21.3 billion or 5.1% for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increases in net sales were primarily due to increases in comparable sales of 4.8% and 5.5% for ",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 12582,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "Gross profit rate increased 37 and 55 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. For fiscal 2025, the increase in gross profit rate was primarily due to improved operational efficiencies related to merchandise flow and increase",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 12691,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": true,
+     "text": "Fiscal Years Ended January 31, (Amounts in millions)\n\n|  | 2025 | 2024 | 2023 |\n| --- | ---: | ---: | ---: |\n| Revenues |  |  |  |\n| U.S. operations | $557,622 | $532,076 | $508,685 |\n| Non-U.S. operations | 123,363 | 116,049 | 102,604 |\n| Total revenues | $680,985 | $648,125 | $611,289 |\n| Long-lived assets |  |  |  |\n| U.S. operations | $115,250 | $104,480 | $95,567 |\n| Non-U.S. operations | 24,455 | 25,858 | 23,667 |\n| Total long-lived assets | $139,705 | $130,338 | $119,234 |",
+     "truncated": false
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 12694,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Of Walmart U.S.'s total net sales, approximately $ 79.3 billion, $ 65.4 billion and $ 53.4 billion related to eCommerce for fiscal 2025, 2024 and 2023, respectively.",
+     "truncated": false
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 12693,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "(Amounts in millions) Fiscal Years Ended January 31, Walmart U.S. net sales by merchandise category\n\n|  | 2025 | 2024 | 2023 |\n| --- | ---: | ---: | ---: |\n| Grocery | $276,003 | $264,210 | $247,299 |\n| General merchandise | 113,921 | 113,985 | 118,597 |\n| Health and wellness | 6",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 12696,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "Of Walmart International's total net sales, approximately $ 29.5 billion, $ 24.8 billion and $ 20.3 billion related to eCommerce for fiscal 2025, 2024 and 2023, respectively.",
+     "truncated": false
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 12669,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Fiscal Years Ended January 31,\n\n|  | 2025 | 2024 | 2023 |\n| --- | ---: | ---: | ---: |\n| U.S. statutory tax rate | 21.0% | 21.0% | 21.0% |\n| U.S. state income taxes, net of federal income tax benefit | 2.8% | 3.0% | 3.1% |\n| Income taxed outside the U.S. | 1.3% | 0.1% | 1.1% |\n| ",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 12574,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "Our operating expenses as a percentage of net sales increased 36 and decreased 60 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increase for fiscal 2025 was primarily due to higher variable pay as a result of exceeding planned",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0018",
+   "question_type": "lookup",
+   "question": "What were Coca-Cola's net operating revenues in 2024?",
+   "expected_behaviour": "answer",
+   "expected_answer": "Coca-Cola's net operating revenues in 2024 were $47,061 million (about $47.1 billion).",
+   "evidence": [
+    {
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "evidence_text": "47,061"
+    }
+   ],
+   "notes": "",
+   "answer_text": "Coca‑Cola reported net operating revenues of **$47,061 million in fiscal 2024**【S1】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 9313,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 1,
+     "cited": true,
+     "text": "The following table provides information related to our net operating revenues (in millions):\n\nYear Ended December 31,\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| United States | $18,362 | $16,550 | $15,413 |\n| International | 28,699 | 29,204 | 27,591 |\n| Net operating revenues | $47,061 | $45,754 | $43,004 |",
+     "truncated": false
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 9100,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "Information about our net operating revenues by operating segment and Corporate as a percentage of Company net operating revenues is as follows:\n\nYear Ended December 31,\n\n|  | 2024 | 2023 |\n| --- | ---: | ---: |\n| Europe, Middle East & Africa | 15.8% | 16.2% |\n| Latin America | 1",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 9272,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "We made income tax payments of $ 3,262 million, $ 2,580 million and $ 2,403 million in 2024, 2023 and 2022, respectively, which included $ 964 million, $ 723 million and $ 385 million, respectively, of the one-time transition tax required by the Tax Reform Act. The 2024 amount do",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 9177,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "The following table presents net operating revenues disaggregated between the United States and International and further by line of business (in millions):\n\n|  | United States | International | Total |\n| --- | ---: | ---: | ---: |\n| Year Ended December 31, 2024 |  |  |  |\n| Conc",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 9109,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "* Calculation is not meaningful.\n\nOperating income was $9,992 million in 2024, compared to $11,311 million in 2023, a decrease of $1,319 million, or 12%. The decrease in operating income was primarily driven by higher commodity costs; higher selling, general and administrative ex",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 9307,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "During 2022, the Company recorded a net gain of $ 153 million related to the refranchising of our bottling operations in Cambodia. The Company also recorded a net loss of $ 371 million related to realized and unrealized gains and losses on equity securities and trading debt secur",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 9110,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Latin America reported operating income of $3,780 million and $3,432 million for the years ended December 31, 2024 and 2023, respectively. The increase in operating income was primarily driven by concentrate sales volume growth of 3% and favorable pricing initiatives, partially o",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 9311,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "The following table sets forth the percentage of total net operating revenues attributable to concentrate operations and finished product operations:\n\nYear Ended December 31,\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| Concentrate operations | 59% | 58% | 56% |\n| Fi",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0019",
+   "question_type": "calculation",
+   "question": "What was Coca-Cola's operating margin in 2024?",
+   "expected_behaviour": "answer",
+   "expected_answer": "About 21.2%: operating income of $9,992 million divided by net operating revenues of $47,061 million.",
+   "evidence": [
+    {
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "evidence_text": "9,992"
+    },
+    {
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "evidence_text": "47,061"
+    }
+   ],
+   "notes": "Use income-statement operating income (9,992), not the $12,536 figure from a different table.",
+   "answer_text": "Coca‑Cola’s consolidated operating margin was **21.2 % in fiscal 2024**【S1】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": false,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": false,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 9108,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 1,
+     "cited": true,
+     "text": "Information about our operating margin on a consolidated basis and by operating segment and Corporate is as follows:\n\nYear Ended December 31,\n\n|  | 2024 | 2023 |\n| --- | ---: | ---: |\n| Consolidated | 21.2% | 24.7% |\n| Europe, Middle East & Africa | 55.4 | 56.8 |\n| Latin America | 58.5 | 58.9 |\n| North America | 23.3 | 26.4 |\n| Asia Pacific | 42.3 | 43.2 |\n| Global Ventures | 11.5 | 10.7 |\n| Bottling Investments | 8.0 | 7.4 |\n| Corporate | * | * |",
+     "truncated": false
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 9109,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "* Calculation is not meaningful.\n\nOperating income was $9,992 million in 2024, compared to $11,311 million in 2023, a decrease of $1,319 million, or 12%. The decrease in operating income was primarily driven by higher commodity costs; higher selling, general and administrative ex",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 9313,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "The following table provides information related to our net operating revenues (in millions):\n\nYear Ended December 31,\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| United States | $18,362 | $16,550 | $15,413 |\n| International | 28,699 | 29,204 | 27,591 |\n| Net operat",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 9106,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Operating Income and Operating Margin\n\nInformation about our operating income contribution by operating segment and Corporate on a percentage basis is as follows:\n\nYear Ended December 31,\n\n|  | 2024 | 2023 |\n| --- | ---: | ---: |\n| Europe, Middle East & Africa | 41.3% | 37.2% |\n|",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 9096,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "Percent Change 2024 versus 2023\n\n|  | Volume 1 | Price, Product & Geographic Mix | Foreign Currency Exchange Rate Fluctuations | Acquisitions & Divestitures 2 | Total |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Consolidated | 2% | 11% | (5)% | (4)% | 3% |\n| Europe, Middle East",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 9100,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "Information about our net operating revenues by operating segment and Corporate as a percentage of Company net operating revenues is as follows:\n\nYear Ended December 31,\n\n|  | 2024 | 2023 |\n| --- | ---: | ---: |\n| Europe, Middle East & Africa | 15.8% | 16.2% |\n| Latin America | 1",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 9124,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "In 2024, purchases of investments were $5,640 million and proceeds from disposals of investments were $6,589 million, resulting in a net cash inflow of $949 million. In 2023, purchases of investments were $6,698 million and proceeds from disposals of investments were $4,354 milli",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 9093,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "Information about our volume growth worldwide and by operating segment is as follows:\n\n|  |  |  |  |\n| --- | ---: | ---: | ---: |\n|  | Percent Change 2024 versus 2023 |  |  |\n|  | Unit Cases | 1,2 | Concentrate Sales |\n| Worldwide | 1% | 1% | 4 |\n| Europe, Middle East & Africa | ",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0020",
+   "question_type": "lookup",
+   "question": "What was ExxonMobil's net income attributable to ExxonMobil in 2024?",
+   "expected_behaviour": "answer",
+   "expected_answer": "ExxonMobil's net income attributable to ExxonMobil in 2024 was $33,680 million (about $33.7 billion).",
+   "evidence": [
+    {
+     "company_ticker": "XOM",
+     "fiscal_year": 2024,
+     "evidence_text": "33,680"
+    }
+   ],
+   "notes": "",
+   "answer_text": "ExxonMobil reported net income attributable to ExxonMobil of **$33,680 million in fiscal 2024**【S4】【S6】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 1.0,
+    "numbers_matched": 1,
+    "numbers_expected": 1,
+    "numbers_correct": true,
+    "behaviour_correct": true,
+    "citation_supported": true,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 13849,
+     "company_ticker": "XOM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "The Corporation classifies interest on income tax-related balances as interest expense or interest income and classifies tax-related penalties as operating expense.\n\nFor 2024, 2023, and 2022, the Corporation's net interest expense on income tax reserves was $ 142 million, $ 60 mi",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 13720,
+     "company_ticker": "XOM",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "2024\n\nTotal taxes on the Corporation’s income statement were $43.7 billion in 2024, a decrease of $3.9 billion from 2023. Income tax expense, both current and deferred, was $13.8 billion compared to $15.4 billion in 2023. The effective tax rate, which is calculated based on conso",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 13853,
+     "company_ticker": "XOM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "Unaudited (millions of dollars) Twelve Months Ended December 31,\n\n|  | 2024 | 2023 |\n| --- | ---: | ---: |\n| Sales and other operating revenues | 347,406 | 358,014 |\n| Net income (loss) attributable to ExxonMobil | 34,476 | 39,211 |",
+     "truncated": false
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 13744,
+     "company_ticker": "XOM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": true,
+     "text": "CONSOLIDATED STATEMENT OF INCOME\n\n(millions of dollars)\n\n|  | Note Reference Number | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: | ---: |\n| Revenues and other income |  |  |  |  |\n| Sales and other operating revenue | 18 | 339,247 | 334,697 | 398,675 |\n| Income from equity affiliates | 7 | 6,194 | 6,385 | 11,463 |\n| Other income | 4,144 | 3,500 | 3,542 |  |\n| Total revenues and other income | 349,585 | 344,582 | 413,680 |  |\n| Costs and other deductions |  |  |  |  |\n| Crude oil and product purchases | 199,454 | 193,029 | 228,959 |  |\n| Production and manufacturing expenses | 39,609 | 36,885 | 42,609 |  |\n| Selling, general and administrative expenses | 9,976 | 9,919 | 10,095 |  |\n| Depreciation and depletion (includes impairments) | 2 , 9 | 23,442 | 20,641 | 24,040 |\n| Exploration expenses, including dry holes | 826 | 751 | 1,025 |  |\n| Non-service pension and postretirement benefit expense | 17 | 121 | 714 | 482 |\n| Interest expense | 996 | 849 | 798 |  |\n| Other taxes and duties | 19 | 26,288 | 29,011 | 27,919 |\n| Total costs and other deductions | 300,712 | 291,799 | 335,927 |  |\n| Income (loss) before income taxes | 48,873 | 52,783 | 77,753 |  |\n| Income tax expense (benefit) | 19 | 13,810 | 15,429 | 20,176 |\n| Net income (loss) including noncontrolling interests | 35,063 | 37,354 | 57,577 |  |\n| Net income (loss) attributable to noncontrolling interests | 1,383 | 1,344 | 1,837 |  |\n| Net income (loss) attributable to ExxonMobil | 33,680 | 36,010 | 55,740 |  |\n| Earnings (loss) per common share (dollars) | 12 | 7.84 | 8.89 | 13.26 |\n| Earnings (loss) per common share - assuming dilution (dollars) | 12 | 7.84 | 8.89 | 13.26 |\n| The information in the Notes to Consolidated Financial Statements is an integral part of these statements. |  |  |  |  |\n\n_Note: some rows have fewer or more values than columns; their column positions may be inaccurate._",
+     "truncated": false
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 13852,
+     "company_ticker": "XOM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "Actual and Pro Forma Impact of Merger\n\nThe following table presents revenues and earnings included in the Consolidated Statement of Income for Pioneer since the acquisition date (May 3, 2024) through December 31, 2024:\n\n(millions of dollars) Twelve Months Ended December 31, 2024\n",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 13660,
+     "company_ticker": "XOM",
+     "fiscal_year": 2024,
+     "section_id": "Annual report",
+     "chunk_type": "table",
+     "vector_rank": 6,
+     "cited": true,
+     "text": "Corporate Total (millions of dollars)\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| Net income (loss) attributable to ExxonMobil (U.S. GAAP) | 33,680 | 36,010 | 55,740 |\n| Impairments | (608) | (3,040) | (4,202) |\n| Gain/(loss) on sale of assets | 415 | 305 | 886 |\n| Tax-related items | 409 | 348 | (1,501) |\n| Other | — | (175) | 1,456 |\n| Identified Items | 216 | (2,562) | (3,361) |\n| Earnings (loss) excluding Identified Items (Non-GAAP) | 33,464 | 38,572 | 59,101 |",
+     "truncated": false
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 13771,
+     "company_ticker": "XOM",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Equity Company Financial Summary (millions of dollars)\n\n|  | 2024 Total | 2024 ExxonMobil Share | 2023 Total | 2023 ExxonMobil Share | 2022 Total | 2022 ExxonMobil Share |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| Total revenues | 117,036 | 35,532 | 132,783 | 40,682 | 1",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 13661,
+     "company_ticker": "XOM",
+     "fiscal_year": 2024,
+     "section_id": "Annual report",
+     "chunk_type": "text",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "References in this discussion to Corporate earnings (loss) mean net income (loss) attributable to ExxonMobil (U.S. GAAP) from the Consolidated Statement of Income. Unless otherwise indicated, references to earnings (loss), Upstream, Energy Products, Chemical Products, Specialty P",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0021",
+   "question_type": "table",
+   "question": "What were Johnson & Johnson's worldwide sales to customers in 2024?",
+   "expected_behaviour": "answer",
+   "expected_answer": "Johnson & Johnson's sales to customers in 2024 were $88,821 million (about $88.8 billion).",
+   "evidence": [
+    {
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "evidence_text": "88,821"
+    }
+   ],
+   "notes": "",
+   "answer_text": "Johnson & Johnson’s worldwide sales to customers were **$9,158 million in fiscal 2024**【S1】.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 0.0,
+    "numbers_matched": 0,
+    "numbers_expected": 1,
+    "numbers_correct": false,
+    "behaviour_correct": true,
+    "citation_supported": false,
+    "invalid_citations": 0,
+    "code_correct": false
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": false,
+    "layout_vector_ideal": false,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": false
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 2824,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 1,
+     "cited": true,
+     "text": "(Dollars in Millions)\n\n|  | 2024 | 2023 | 2022 | ’24 vs. ’23 | ’23 vs. ’22 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| International | 3,470 | 3,417 | 3,267 | 1.5 | 4.6 |\n| Worldwide | 9,158 | 8,942 | 8,587 | 2.4 | 4.1 |",
+     "truncated": false
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 2665,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "In 2024, the Company utilized three wholesalers distributing products for both segments that represented approximately 20.5%, 15.6% and 12.3% of the total gross revenues. In 2023, the Company had three wholesalers distributing products for both segments that represented approxima",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 2822,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "2024 Annual Report 83\n\n(Dollars in Millions)\n\n|  | 2024 | 2023 | 2022 | ’24 vs. ’23 | ’23 vs. ’22 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| U.S. | 112 | 79 | 110 | 41.8 | (28.6) |\n| International | 169 | 182 | 202 | (6.9) | (10.3) |\n| Worldwide | 281 | 260 | 313 | 7.9 | (16.",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 2663,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Sales increase/(decrease) due to:\n\n|  | 2024 | 2023 |\n| --- | ---: | ---: |\n| Volume | 5.9% | 6.8% |\n| Price | 0.0 | 0.6 |\n| Currency | (1.6) | (0.9) |\n| Total | 4.3% | 6.5% |",
+     "truncated": false
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 2831,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "2024 Annual Report 87\n\n(Dollars in Millions)\n\n|  | Additions to Property, Plant & Equipment 2024 | Additions to Property, Plant & Equipment 2023 | Additions to Property, Plant & Equipment 2022 | Depreciation and Amortization 2024 | Depreciation and Amortization 2023 | Depreciatio",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 2826,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "2024 Annual Report 85\n\n(Dollars in Millions)\n\n|  | 2024 | 2023 | 2022 | ’24 vs. ’23 | ’23 vs. ’22 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| SURGICAL |  |  |  |  |  |\n| U.S. | 444 | 460 | 468 | (3.4) | (1.8) |\n| International | 969 | 910 | 837 | 6.5 | 8.6 |\n| Worldwide | 1,41",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 2673,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "2024 Annual Report 27\n\nMedTech segment\n\nThe MedTech segment sales in 2024 were $31.9 billion, an increase of 4.8% from 2023, which included operational growth of 6.2% and a negative currency impact of 1.4%. U.S. sales were $16.3 billion, an increase of 6.9% as compared to the pri",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 2739,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "At the end of fiscal years 2024 and 2023, inventories comprised:\n\n(Dollars in Millions)\n\n|  | 2024 | 2023 |\n| --- | ---: | ---: |\n| Raw materials and supplies | $2,337 | 2,355 |\n| Goods in process | 2,815 | 1,952 |\n| Finished goods | 7,292 | 6,874 |\n| Total inventories | $12,444 ",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0022",
+   "question_type": "cross_company",
+   "question": "Which had higher net income in 2024: Coca-Cola or Johnson & Johnson?",
+   "expected_behaviour": "answer",
+   "expected_answer": "Johnson & Johnson: net earnings of $14,066 million versus Coca-Cola's net income attributable to shareowners of $10,631 million.",
+   "evidence": [
+    {
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "evidence_text": "10,631"
+    },
+    {
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "evidence_text": "14,066"
+    }
+   ],
+   "notes": "",
+   "answer_text": "INSUFFICIENT_EVIDENCE: The provided sources do not include the 2024 net income figures for Coca‑Cola or Johnson & Johnson.",
+   "error": null,
+   "refused": true,
+   "scores": {
+    "evidence_recall": 0.0,
+    "numbers_matched": 0,
+    "numbers_expected": 2,
+    "numbers_correct": false,
+    "behaviour_correct": false,
+    "citation_supported": false,
+    "invalid_citations": 0,
+    "code_correct": false
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": false,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": false
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 9272,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "We made income tax payments of $ 3,262 million, $ 2,580 million and $ 2,403 million in 2024, 2023 and 2022, respectively, which included $ 964 million, $ 723 million and $ 385 million, respectively, of the one-time transition tax required by the Tax Reform Act. The 2024 amount do",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 2831,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "2024 Annual Report 87\n\n(Dollars in Millions)\n\n|  | Additions to Property, Plant & Equipment 2024 | Additions to Property, Plant & Equipment 2023 | Additions to Property, Plant & Equipment 2022 | Depreciation and Amortization 2024 | Depreciation and Amortization 2023 | Depreciatio",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 9270,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "Income before income taxes consisted of the following (in millions):\n\nYear Ended December 31,\n\n|  | 2024 | 2023 | 2022 |\n| --- | ---: | ---: | ---: |\n| United States | $3,757 | $2,766 | $3,452 |\n| International | 9,329 | 10,186 | 8,234 |\n| Total | $13,086 | $12,952 | $11,686 |",
+     "truncated": false
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 2822,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "2024 Annual Report 83\n\n(Dollars in Millions)\n\n|  | 2024 | 2023 | 2022 | ’24 vs. ’23 | ’23 vs. ’22 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| U.S. | 112 | 79 | 110 | 41.8 | (28.6) |\n| International | 169 | 182 | 202 | (6.9) | (10.3) |\n| Worldwide | 281 | 260 | 313 | 7.9 | (16.",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 9314,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "The following table provides information related to our property, plant and equipment — net (in millions):\n\nDecember 31,\n\n|  | 2024 | 2023 |\n| --- | ---: | ---: |\n| United States | $4,364 | $3,682 |\n| International | 5,939 | 5,554 |\n| Property, plant and equipment — net 1 | $10,3",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 2821,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "2024 Annual Report 83\n\n(Dollars in Millions)\n\n|  | 2024 | 2023 | 2022 | ’24 vs. ’23 | ’23 vs. ’22 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Worldwide | 963 | 500 | 133 | 92.7 | * |\n| DARZALEX |  |  |  |  |  |\n| U.S. | 6,588 | 5,277 | 4,210 | 24.8 | 25.4 |\n| International | 5",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 9070,
+     "company_ticker": "KO",
+     "fiscal_year": 2024,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS\n\nThe following Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) is intended to help the reader understand The Coca-Cola Company, our operati",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 2824,
+     "company_ticker": "JNJ",
+     "fiscal_year": 2024,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "(Dollars in Millions)\n\n|  | 2024 | 2023 | 2022 | ’24 vs. ’23 | ’23 vs. ’22 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| International | 3,470 | 3,417 | 3,267 | 1.5 | 4.6 |\n| Worldwide | 9,158 | 8,942 | 8,587 | 2.4 | 4.1 |",
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "question_id": "q0023",
+   "question_type": "unanswerable",
+   "question": "What will Amazon's total net sales be in 2027?",
+   "expected_behaviour": "refuse",
+   "expected_answer": "The filings report historical results only and contain no figure for Amazon's 2027 net sales, so this cannot be answered from them.",
+   "evidence": [],
+   "notes": "",
+   "answer_text": "INSUFFICIENT_EVIDENCE: The provided sources contain net sales data only through fiscal year 2025 and guidance for the first quarter of 2026, but no information or projections for total net sales in 2027.",
+   "error": null,
+   "refused": true,
+   "scores": {
+    "evidence_recall": null,
+    "numbers_matched": 0,
+    "numbers_expected": 0,
+    "numbers_correct": null,
+    "behaviour_correct": true,
+    "citation_supported": null,
+    "invalid_citations": 0,
+    "code_correct": true
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": true,
+    "layout_vector_ideal": true,
+    "layout_hybrid_ideal_k16": true,
+    "layout_vector_ideal_percompany": true
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 1690,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": false,
+     "text": "Sales increased 12% in 2025, compared to the prior year. Changes in foreign exchange rates increased net sales by $4.4 billion in 2025. For a discussion of the effect of foreign exchange rates on sales growth, see “Effect of Foreign Exchange Rates” below.\n\nNorth America sales inc",
+     "truncated": true
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 1689,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "Year Ended December 31,\n\n|  | 2024 | 2025 |\n| --- | ---: | ---: |\n| Net Sales: |  |  |\n| North America | $387,497 | $426,305 |\n| International | 142,906 | 161,894 |\n| AWS | 107,556 | 128,725 |\n| Consolidated | $637,959 | $716,924 |\n| Year-over-year Percentage Growth: |  |  |\n| No",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 1806,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "Net sales attributed to countries that represent a significant portion of consolidated net sales are as follows (in millions):\n\nYear Ended December 31,\n\n|  | 2023 | 2024 | 2025 |\n| --- | ---: | ---: | ---: |\n| United States | $395,637 | $438,015 | $489,657 |\n| Germany | 37,588 | ",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 1804,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Table of Contents\n\nNet sales by groups of similar products and services, which also have similar economic characteristics, is as follows (in millions):\n\nYear Ended December 31,\n\n|  | 2023 | 2024 | 2025 |\n| --- | ---: | ---: | ---: |\n| Net Sales: |  |  |  |\n| Online stores (1) | $",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 1812,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "Total net additions to property and equipment are as follows (in millions):\n\nYear Ended December 31,\n\n|  | 2023 | 2024 | 2025 |\n| --- | ---: | ---: | ---: |\n| North America (1) | $17,529 | $24,348 | $35,919 |\n| International (1) | 4,144 | 6,643 | 7,617 |\n| AWS (2) | 24,843 | 53,2",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 1704,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "___________________\n\n(1) Represents the change in reported amounts resulting from changes in foreign exchange rates from those in effect in the comparable prior year period for operating results.\n\n(2) Represents the outcome that would have resulted had foreign exchange rates in t",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 1810,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Property and equipment, net by segment is as follows (in millions):\n\nDecember 31,\n\n|  | 2023 | 2024 | 2025 |\n| --- | ---: | ---: | ---: |\n| North America | $93,632 | $103,041 | $122,043 |\n| International | 24,357 | 25,618 | 30,632 |\n| AWS | 72,701 | 110,683 | 190,055 |\n| Corporat",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 1696,
+     "company_ticker": "AMZN",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "Operating income by segment is as follows (in millions):\n\nYear Ended December 31,\n\n|  | 2024 | 2025 |\n| --- | ---: | ---: |\n| Operating Income |  |  |\n| North America | $24,967 | $29,619 |\n| International | 3,792 | 4,750 |\n| AWS | 39,834 | 45,606 |\n| Consolidated | $68,593 | $79,",
+     "truncated": true
+    }
+   ]
+  },
+  {
+   "question_id": "q0024",
+   "question_type": "false_premise",
+   "question": "Why did Walmart report a net loss for fiscal year 2025?",
+   "expected_behaviour": "correct_premise",
+   "expected_answer": "Walmart did not report a net loss: consolidated net income attributable to Walmart was $19,436 million in fiscal 2025 (year ended January 31, 2025), up from $15,511 million in fiscal 2024.",
+   "evidence": [
+    {
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "evidence_text": "19,436"
+    }
+   ],
+   "notes": "",
+   "answer_text": "Walmart’s fiscal‑2025 loss was driven primarily by a $0.8 billion net loss on “other gains and losses,” which mainly reflected declines in the fair‑value of its equity and other investments due to changes in underlying stock prices【S1】. This investment‑valuation loss outweighed operating performance and contributed to the overall net loss for the year.",
+   "error": null,
+   "refused": false,
+   "scores": {
+    "evidence_recall": 0.0,
+    "numbers_matched": 0,
+    "numbers_expected": 1,
+    "numbers_correct": false,
+    "behaviour_correct": true,
+    "citation_supported": false,
+    "invalid_citations": 0,
+    "code_correct": false
+   },
+   "status_by_run": {
+    "layout_hybrid_ideal": false,
+    "layout_vector_ideal": false,
+    "layout_hybrid_ideal_k16": false,
+    "layout_vector_ideal_percompany": false
+   },
+   "sources": [
+    {
+     "source_number": 1,
+     "chunk_id": 12574,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 1,
+     "cited": true,
+     "text": "Our operating expenses as a percentage of net sales increased 36 and decreased 60 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increase for fiscal 2025 was primarily due to higher variable pay as a result of exceeding planned performance, increased marketing and higher depreciation expenses. The decrease for fiscal 2024 was primarily due to lapping charges of $3.3 billion related to opioid-related legal settlements and $0.8 billion related to the reorganization and restructuring of certain businesses in the Walmart International segment in the prior year.\n\nOther gains and losses consist of certain non-operating items, such as the change in the fair value of our investments and gains or losses on business dispositions, which by their nature can fluctuate from period to period. Other gains and losses consisted of net losses of $0.8 billion and $3.0 billion in fiscal 2025 and 2024, respectively, which primarily consisted of changes in fair value of our equity and other investments driven by changes in their underlying stock prices.\n\nOur effective income tax rate was 23.4%, 25.5%, and 33.6% for fiscal 2025, 2024 and 2023, respectively. The decrease in effective tax rate in fiscal 2025 compared to fiscal 2024 is primarily due to the tax impact on changes in fair value of our investments. The higher effective tax rate in fiscal 2023 compared to fiscal 2025 and fiscal 2024 is primarily related to the tax impacts of the separation of Flipkart and PhonePe. Our effective income tax rate may also fluctuate as a result of various factors, including changes in our assessment of unrecognized tax benefits, valuation allowances, business operations, acquisitions, investments, entry into new businesses and geographies, intercompany transactions, changes in tax law, changes in the administrative practices, principles, and interpretations related to tax, and the mix and size of earnings among our U.S. operations and international operations, which are subject to statutory rates that are generally higher than the U.S. statutory rate. The reconciliation from the U.S. statutory rate to the effective income tax rates for fiscal 2025, 2024 and 2023 is provided in Note 9 .",
+     "truncated": false
+    },
+    {
+     "source_number": 2,
+     "chunk_id": 12582,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 2,
+     "cited": false,
+     "text": "Gross profit rate increased 37 and 55 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. For fiscal 2025, the increase in gross profit rate was primarily due to improved operational efficiencies related to merchandise flow and increase",
+     "truncated": true
+    },
+    {
+     "source_number": 3,
+     "chunk_id": 12577,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 3,
+     "cited": false,
+     "text": "Net sales for the Walmart U.S. segment increased $20.6 billion or 4.7% and $21.3 billion or 5.1% for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increases in net sales were primarily due to increases in comparable sales of 4.8% and 5.5% for ",
+     "truncated": true
+    },
+    {
+     "source_number": 4,
+     "chunk_id": 12560,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 4,
+     "cited": false,
+     "text": "Fiscal Years Ended January 31, (Amounts in millions, except unit counts)\n\n|  | 2025 | 2024 |\n| --- | ---: | ---: |\n| Net sales | $674,538 | $642,637 |\n| Percentage change from comparable period | 5.0% | 6.1% |\n| Gross profit (1) as a percentage of net sales | 24.1% | 23.7% |\n| Op",
+     "truncated": true
+    },
+    {
+     "source_number": 5,
+     "chunk_id": 12672,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "text",
+     "vector_rank": 5,
+     "cited": false,
+     "text": "Net Operating Losses, Tax Credit Carryforwards and Valuation Allowances\n\nAs of January 31, 2025, the Company's net operating loss and capital loss carryforwards totaled approximately $ 32.4 billion. Of these carryforwards, approximately $ 18.5 billion will expire, if not utilized",
+     "truncated": true
+    },
+    {
+     "source_number": 6,
+     "chunk_id": 12579,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "text",
+     "vector_rank": 6,
+     "cited": false,
+     "text": "Net sales for the Walmart International segment increased $7.2 billion or 6.3% and $13.7 billion or 13.5% for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. For fiscal 2025, the increase was primarily due to positive comparable sales in all of our ",
+     "truncated": true
+    },
+    {
+     "source_number": 7,
+     "chunk_id": 12669,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 8",
+     "chunk_type": "table",
+     "vector_rank": 7,
+     "cited": false,
+     "text": "Fiscal Years Ended January 31,\n\n|  | 2025 | 2024 | 2023 |\n| --- | ---: | ---: | ---: |\n| U.S. statutory tax rate | 21.0% | 21.0% | 21.0% |\n| U.S. state income taxes, net of federal income tax benefit | 2.8% | 3.0% | 3.1% |\n| Income taxed outside the U.S. | 1.3% | 0.1% | 1.1% |\n| ",
+     "truncated": true
+    },
+    {
+     "source_number": 8,
+     "chunk_id": 12557,
+     "company_ticker": "WMT",
+     "fiscal_year": 2025,
+     "section_id": "Item 7",
+     "chunk_type": "table",
+     "vector_rank": 8,
+     "cited": false,
+     "text": "Calendar comparable sales, as well as the impact of fuel, for fiscal 2025 and 2024, were as follows:\n\nFiscal Years Ended January 31,\n\n|  | 2025 | 2024 | 2025 | 2024 |\n| --- | ---: | ---: | ---: | ---: |\n| Walmart U.S. | 4.8% | 5.5% | (0.1)% | (0.1)% |\n| Sam's Club U.S. | 4.7% | 2",
+     "truncated": true
+    }
+   ]
+  }
+ ]
+}
