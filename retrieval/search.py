@@ -5,8 +5,9 @@ Try it from the project root:
 """
 
 import argparse
+import math
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 from psycopg import Connection, sql
@@ -19,6 +20,8 @@ RRF_K = 60  # standard RRF constant; dampens the advantage of the very top ranks
 CANDIDATES_PER_RETRIEVER = 50
 HNSW_EF_SEARCH = 100
 RETRIEVAL_MODES = ("hybrid", "vector", "keyword")
+# Chosen from the eval (ADR 0006): ties hybrid top-16 on quality at ~60% of the tokens.
+DEFAULT_RETRIEVAL_MODE = "vector"
 
 FILTER_CONDITIONS = """
     chunks.chunker_version = %(chunker_version)s
@@ -152,14 +155,42 @@ def reciprocal_rank_fusion(
     return dict(fused_scores)
 
 
+def interleave_ranked_lists(
+    ranked_lists: list[list[RetrievedChunk]], limit: int
+) -> list[RetrievedChunk]:
+    """Take #1 from each list, then #2 from each, ... so every list keeps its best results."""
+    interleaved_chunks: list[RetrievedChunk] = []
+    longest_list_length = max((len(ranked_list) for ranked_list in ranked_lists), default=0)
+    for rank_position in range(longest_list_length):
+        for ranked_list in ranked_lists:
+            if rank_position < len(ranked_list):
+                interleaved_chunks.append(ranked_list[rank_position])
+    return interleaved_chunks[:limit]
+
+
 def search(
     query_text: str,
     filters: RetrievalFilters = RetrievalFilters(),
-    retrieval_mode: str = "hybrid",
+    retrieval_mode: str = DEFAULT_RETRIEVAL_MODE,
     chunker_version: str = LAYOUT_V1,
     embedding_model: str = BGE_SMALL_MODEL_ID,
     top_k: int = 8,
 ) -> list[RetrievedChunk]:
+    if len(filters.company_tickers) > 1:
+        # One search per company, then interleave, so no company is crowded out (ADR 0006).
+        per_company_top_k = math.ceil(top_k / len(filters.company_tickers))
+        per_company_results = [
+            search(
+                query_text,
+                replace(filters, company_tickers=(company_ticker,)),
+                retrieval_mode=retrieval_mode,
+                chunker_version=chunker_version,
+                embedding_model=embedding_model,
+                top_k=per_company_top_k,
+            )
+            for company_ticker in filters.company_tickers
+        ]
+        return interleave_ranked_lists(per_company_results, top_k)
     if retrieval_mode not in RETRIEVAL_MODES:
         raise ValueError(f"retrieval_mode must be one of {RETRIEVAL_MODES}")
 
@@ -218,7 +249,7 @@ def main() -> None:
     argument_parser.add_argument("--company", action="append", default=[])
     argument_parser.add_argument("--year", action="append", type=int, default=[])
     argument_parser.add_argument("--section", action="append", default=[])
-    argument_parser.add_argument("--mode", choices=RETRIEVAL_MODES, default="hybrid")
+    argument_parser.add_argument("--mode", choices=RETRIEVAL_MODES, default=DEFAULT_RETRIEVAL_MODE)
     argument_parser.add_argument(
         "--chunker-version", choices=[FIXED_V1, LAYOUT_V1], default=LAYOUT_V1
     )

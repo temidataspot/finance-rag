@@ -1,5 +1,6 @@
 """Minimal client for Groq's OpenAI-compatible chat API, with retries and usage accounting."""
 
+import logging
 import time
 from dataclasses import dataclass
 from typing import Any
@@ -11,6 +12,14 @@ from core.settings import get_settings
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 MAX_ATTEMPTS = 5
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+# Waits above this are not transient (e.g. a daily token limit): fail fast instead of sleeping.
+MAX_RETRY_WAIT_SECONDS = 90.0
+
+logger = logging.getLogger(__name__)
+
+
+class RateLimitWaitTooLongError(RuntimeError):
+    """The provider asked us to wait longer than MAX_RETRY_WAIT_SECONDS."""
 
 
 @dataclass(frozen=True)
@@ -62,6 +71,9 @@ class GroqChatClient:
             except httpx.TransportError:
                 if attempt_number == MAX_ATTEMPTS:
                     raise
+                logger.warning(
+                    "Network error; retrying (attempt %d/%d)", attempt_number, MAX_ATTEMPTS
+                )
                 time.sleep(2**attempt_number)
                 continue
 
@@ -69,7 +81,22 @@ class GroqChatClient:
                 http_response.status_code in RETRYABLE_STATUS_CODES
                 and attempt_number < MAX_ATTEMPTS
             ):
-                time.sleep(_retry_delay_seconds(http_response, attempt_number))
+                wait_seconds = _retry_delay_seconds(http_response, attempt_number)
+                if wait_seconds > MAX_RETRY_WAIT_SECONDS:
+                    raise RateLimitWaitTooLongError(
+                        f"Groq returned {http_response.status_code} and asked to wait "
+                        f"{wait_seconds:.0f}s (likely a daily token limit for {model}). "
+                        f"Details: {http_response.text[:300]}"
+                    )
+                logger.warning(
+                    "Groq %d for %s: waiting %.0fs (attempt %d/%d)",
+                    http_response.status_code,
+                    model,
+                    wait_seconds,
+                    attempt_number,
+                    MAX_ATTEMPTS,
+                )
+                time.sleep(wait_seconds)
                 continue
             if http_response.is_error:
                 raise RuntimeError(

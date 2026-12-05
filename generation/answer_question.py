@@ -17,10 +17,19 @@ from generation.prompts import (
     SYSTEM_PROMPT,
     build_user_message,
 )
-from ingestion.chunkers import FIXED_V1, LAYOUT_V1
-from retrieval.search import RETRIEVAL_MODES, RetrievalFilters, RetrievedChunk, search
+from ingestion.chunkers import FIXED_V1, LAYOUT_V1, count_tokens
+from retrieval.search import (
+    DEFAULT_RETRIEVAL_MODE,
+    RETRIEVAL_MODES,
+    RetrievalFilters,
+    RetrievedChunk,
+    search,
+)
 
 DEFAULT_TOP_K = 8
+# Groq free tier: gpt-oss-120b allows 8,000 tokens/minute, and each request counts prompt
+# + max_completion_tokens (2,048). ~400 go to instructions and question, so sources get ~4,800.
+MAX_SOURCE_TOKENS = 4800
 # Accept ASCII [S1] and the full-width 【S1】 that gpt-oss models often emit.
 BRACKETED_TEXT_PATTERN = re.compile(r"[\[【]([^\]】]*)[\]】]")
 SOURCE_NUMBER_PATTERN = re.compile(r"S(\d+)")
@@ -41,6 +50,7 @@ class AnswerResult:
     completion_tokens: int
     retrieval_seconds: float
     generation_seconds: float
+    dropped_chunk_count: int
 
 
 def extract_cited_source_numbers(answer_text: str) -> list[int]:
@@ -54,6 +64,21 @@ def extract_cited_source_numbers(answer_text: str) -> list[int]:
     return cited_source_numbers
 
 
+def fit_chunks_to_token_budget(
+    retrieved_chunks: list[RetrievedChunk], max_source_tokens: int
+) -> list[RetrievedChunk]:
+    """Keep chunks in rank order while they fit; skip any that would exceed the budget."""
+    kept_chunks: list[RetrievedChunk] = []
+    used_token_count = 0
+    for retrieved_chunk in retrieved_chunks:
+        chunk_token_count = count_tokens(retrieved_chunk.chunk_text)
+        if used_token_count + chunk_token_count > max_source_tokens:
+            continue
+        kept_chunks.append(retrieved_chunk)
+        used_token_count += chunk_token_count
+    return kept_chunks
+
+
 def is_refusal(answer_text: str) -> bool:
     return answer_text.lstrip(" *_`#").upper().startswith(INSUFFICIENT_EVIDENCE_MARKER)
 
@@ -61,11 +86,12 @@ def is_refusal(answer_text: str) -> bool:
 def answer_question(
     question: str,
     filters: RetrievalFilters | None = None,
-    retrieval_mode: str = "hybrid",
+    retrieval_mode: str = DEFAULT_RETRIEVAL_MODE,
     chunker_version: str = LAYOUT_V1,
     top_k: int = DEFAULT_TOP_K,
     chat_client: GroqChatClient | None = None,
     model: str | None = None,
+    max_source_tokens: int = MAX_SOURCE_TOKENS,
 ) -> AnswerResult:
     if filters is None:
         filters = RetrievalFilters()
@@ -80,6 +106,9 @@ def answer_question(
         top_k=top_k,
     )
     retrieval_seconds = time.monotonic() - retrieval_start_time
+    budgeted_chunks = fit_chunks_to_token_budget(retrieved_chunks, max_source_tokens)
+    dropped_chunk_count = len(retrieved_chunks) - len(budgeted_chunks)
+    retrieved_chunks = budgeted_chunks
 
     chat_messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -119,6 +148,7 @@ def answer_question(
         completion_tokens=chat_response.completion_tokens,
         retrieval_seconds=retrieval_seconds,
         generation_seconds=chat_response.latency_seconds,
+        dropped_chunk_count=dropped_chunk_count,
     )
 
 
