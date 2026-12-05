@@ -6,7 +6,7 @@
 
 A retrieval-augmented generation (RAG) pipeline over 24 annual reports (8 companies × fiscal
 years 2023–2025) that answers financial questions with cited sources, refuses when the filings
-don't contain the answer, and corrects false premises — with an evaluation harness that
+don't contain the answer, and corrects false premises, with an evaluation harness that
 measures every design decision instead of assuming it.
 
 > **Headline:** a golden set of 24 human-verified questions took the system from **18/24 to
@@ -57,7 +57,7 @@ year header that give it meaning.
 
 The [explorer page](https://temidataspot.github.io/finance-rag/) shows, for every golden
 question, the model's answer with clickable citations, the human-verified expected answer, the
-scores, its result in each of the four runs, and the eight sources the model was given — with
+scores, its result in each of the four runs, and the eight sources the model was given, with
 the evidence highlighted inside them. It opens on the most instructive failure (q0024).
 
 ---
@@ -134,7 +134,7 @@ documented in an ADR.
 
 ## Evaluation
 
-**Golden set** (`evals/golden/v1.jsonl`): 24 human-verified questions across 7 types —
+**Golden set** (`evals/golden/v1.jsonl`): 24 human-verified questions across 7 types;
 lookup, table, multi-year, calculation, cross-company, unanswerable, false premise. Each has
 expected numeric values with units and tolerances, and evidence stored as exact text snippets
 (not chunk IDs), so one golden set works across every chunker. A validator checks every
@@ -184,7 +184,7 @@ Edit `.env`: set `EDGAR_USER_AGENT` to your name and email (the SEC requires it)
 docker compose up -d
 ```
 
-Apply the migrations — **macOS/Linux:**
+Apply the migrations. **macOS/Linux:**
 
 ```bash
 for migration_file in infra/db/migrations/*.sql; do
