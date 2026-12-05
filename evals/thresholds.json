@@ -1,0 +1,7 @@
+{
+  "min_code_correct": 20,
+  "min_mean_evidence_recall": 0.8,
+  "min_unanswerable_correct": 3,
+  "max_invalid_citations": 0,
+  "max_errors": 0
+}

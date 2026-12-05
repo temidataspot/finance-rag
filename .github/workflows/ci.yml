@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: rag_user
+          POSTGRES_PASSWORD: rag_password
+          POSTGRES_DB: finance_rag
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rag_user -d finance_rag"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://rag_user:rag_password@localhost:5432/finance_rag
+      EDGAR_USER_AGENT: finance-rag-ci ci@example.com
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint and format check
+        run: |
+          ruff format --check .
+          ruff check .
+
+      - name: Apply database migrations
+        env:
+          PGPASSWORD: rag_password
+        run: |
+          for migration_file in infra/db/migrations/*.sql; do
+            psql -h localhost -U rag_user -d finance_rag -v ON_ERROR_STOP=1 -f "$migration_file"
+          done
+
+      - name: Tests (unit + database integration)
+        run: pytest -v
